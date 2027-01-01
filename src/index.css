@@ -1,38 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  /* Official Healthcare AI Design System Tokens */
-  --color-med-green: #167C68;
-  --color-med-mint: #A7DCCB;
-  --color-med-teal: #48AFA4;
-  --color-med-lavender: #B8B1E8;
-  --color-med-amber: #E8A94B;
-  --color-med-coral: #E87570;
+  /* Official Premium Healthcare AI Design System Tokens */
+  --color-med-forest: #173B38;
+  --color-med-emerald: #167C68;
+  --color-med-[#39AFA1]: #39AFA1;
+  --color-med-teal: #39AFA1;
+  --color-med-mint: #B8E1D2;
+  --color-med-lavender: #A9A2DE;
+  --color-med-bluegrey: #9EAFB6;
+  --color-med-champagne: #E8C58A;
 
-  --color-med-nav: #172D32;
-  --color-med-navy: #14262C;
-  --color-med-darkteal: #1D3839;
-  --color-med-[#244441]: #244441;
+  --color-med-success: #26866B;
+  --color-med-warning: #D99A39;
+  --color-med-critical: #D96D69;
+  --color-med-info: #578FAE;
 
-  --color-med-bg: #F4F7F5;
+  --color-med-bg: #F3F7F5;
   --color-med-surface: #FFFFFF;
-  --color-med-text: #203438;
-  --color-med-muted: #72817F;
-  --color-med-border: #E2EAE6;
+  --color-med-subtle: #EAF1ED;
+  --color-med-text: #1D3332;
+  --color-med-secondary: #687B78;
+  --color-med-muted: #98A6A2;
+  --color-med-border: #DFE9E4;
 
-  /* Legacy Mappings for Backward Compatibility */
+  /* Workstation Dark Theme Surface Mappings */
   --color-midnight-navy: #14262C;
   --color-deep-slate: #1D3839;
-  --color-electric-cyan: #48AFA4;
+  --color-electric-cyan: #39AFA1;
   --color-clinical-teal: #167C68;
   --color-emerald-accent: #167C68;
-  --color-coral-accent: #E87570;
-  --color-orange-accent: #E8A94B;
-  --color-purple-accent: #B8B1E8;
-  --color-gold-accent: #E8A94B;
-  --color-cream-accent: #F4F7F5;
-  --color-clinical-white: #F4F7F5;
-  --color-clinical-grey: #72817F;
+  --color-coral-accent: #D96D69;
+  --color-orange-accent: #D99A39;
+  --color-purple-accent: #A9A2DE;
+  --color-gold-accent: #E8C58A;
+  --color-cream-accent: #F3F7F5;
+  --color-clinical-white: #F3F7F5;
+  --color-clinical-grey: #687B78;
 
   --font-display: "Manrope", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", "DM Sans", ui-sans-serif, system-ui, sans-serif;
@@ -44,10 +48,10 @@
   --stage: #14262C;
   --glow: #1D3839;
   --ink: #F4F7F5;
-  --apricot: #E8A94B;
+  --apricot: #E8C58A;
   --muted: rgba(244, 247, 245, 0.75);
-  --line: rgba(226, 234, 230, 0.2);
-  --cream: #F4F7F5;
+  --line: rgba(223, 233, 228, 0.2);
+  --cream: #F3F7F5;
   --cream-ink: #14262C;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
@@ -67,7 +71,7 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #E8A94B;
+    outline: 2px solid #E8C58A;
     outline-offset: 2px;
   }
 }
@@ -79,7 +83,7 @@
 }
 
 .xray-workspace-theme {
-  background-color: #0A161A !important;
+  background-color: #101719 !important;
   color: #F4F7F5 !important;
 }
 
@@ -102,25 +106,25 @@
 .technology-section {
   background-color: #071421 !important;
   color: #F4F7FA !important;
-  background-image: radial-gradient(ellipse 75% 50% at 20% 20%, rgba(72, 175, 164, 0.15), transparent 70%), radial-gradient(ellipse 60% 50% at 80% 80%, rgba(22, 124, 104, 0.12), transparent 60%) !important;
+  background-image: radial-gradient(ellipse 75% 50% at 20% 20%, rgba(57, 175, 161, 0.15), transparent 70%), radial-gradient(ellipse 60% 50% at 80% 80%, rgba(22, 124, 104, 0.12), transparent 60%) !important;
 }
 
 .research-section {
   background-color: #1D3839 !important;
   color: #F4F7F5 !important;
-  background-image: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(184, 177, 232, 0.25), transparent 75%), linear-gradient(180deg, #1D3839 0%, #14262C 100%) !important;
+  background-image: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(169, 162, 222, 0.25), transparent 75%), linear-gradient(180deg, #1D3839 0%, #14262C 100%) !important;
 }
 
 .how-it-works-section {
   background-color: #14262C !important;
   color: #F4F7F5 !important;
-  background-image: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(72, 175, 164, 0.2), transparent 75%), linear-gradient(180deg, #14262C 0%, #0A161A 100%) !important;
+  background-image: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(57, 175, 161, 0.2), transparent 75%), linear-gradient(180deg, #14262C 0%, #101719 100%) !important;
 }
 
 .about-section {
   background-color: #1D3839 !important;
   color: #F4F7F5 !important;
-  background-image: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(232, 117, 112, 0.2), transparent 75%), linear-gradient(180deg, #1D3839 0%, #14262C 100%) !important;
+  background-image: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(217, 109, 105, 0.2), transparent 75%), linear-gradient(180deg, #1D3839 0%, #14262C 100%) !important;
 }
 
 /* Multicolour Gradient Utility Classes */
@@ -129,45 +133,45 @@
 }
 
 .grad-secondary {
-  background: linear-gradient(135deg, #1D3839 0%, #48AFA4 100%);
+  background: linear-gradient(135deg, #1D3839 0%, #39AFA1 100%);
 }
 
 .grad-warning {
-  background: linear-gradient(135deg, #E87570 0%, #E8A94B 100%);
+  background: linear-gradient(135deg, #D96D69 0%, #D99A39 100%);
 }
 
 .grad-ai {
-  background: linear-gradient(135deg, #167C68 0%, #48AFA4 100%);
+  background: linear-gradient(135deg, #167C68 0%, #39AFA1 100%);
 }
 
 .grad-cta {
-  background: linear-gradient(135deg, #167C68 0%, #A7DCCB 100%);
+  background: linear-gradient(135deg, #167C68 0%, #B8E1D2 100%);
 }
 
 .grad-info {
-  background: linear-gradient(135deg, #244441 0%, #14262C 100%);
+  background: linear-gradient(135deg, #173B38 0%, #14262C 100%);
 }
 
 .text-grad-ai {
-  background: linear-gradient(135deg, #E8A94B 0%, #48AFA4 100%);
+  background: linear-gradient(135deg, #D99A39 0%, #39AFA1 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-grad-secondary {
-  background: linear-gradient(135deg, #A7DCCB 0%, #48AFA4 100%);
+  background: linear-gradient(135deg, #B8E1D2 0%, #39AFA1 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-grad-warning {
-  background: linear-gradient(135deg, #E87570 0%, #E8A94B 100%);
+  background: linear-gradient(135deg, #D96D69 0%, #D99A39 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-grad-cta {
-  background: linear-gradient(135deg, #E8A94B 0%, #F4F7F5 100%);
+  background: linear-gradient(135deg, #D99A39 0%, #F4F7F5 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
