@@ -207,7 +207,7 @@ export function HomePage() {
         </h1>
 
         <p className="copy-ms fade font-normal">
-          AI-powered fracture detection through anatomical intelligence, explainability and reliability-aware analysis.
+          An AI-powered research and decision-support platform for fracture detection, radiograph analysis and reliability-aware medical imaging.
         </p>
 
         <Link className="cta-ms fade" to="/technology">

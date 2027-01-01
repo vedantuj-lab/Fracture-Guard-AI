@@ -1,71 +1,62 @@
 @import "tailwindcss";
 
 @theme {
-  /* Global Brand Identity Tokens */
-  --color-brand-ivory: #FFF8F0;
-  --color-brand-charcoal: #150A05;
-  --color-brand-orange: #C96D35;
-  --color-brand-copper: #D97835;
-  --color-brand-gold: #E9A23B;
+  /* Premium Healthcare AI Design System Tokens */
+  --color-fg-bg-primary: #101820;
+  --color-fg-bg-secondary: #18232D;
+  --color-fg-surface: #202E39;
+  --color-fg-surface-elevated: #293A46;
 
-  /* Medical Professional Radiology Palette */
-  --color-pro-graphite: #20252B;
-  --color-pro-white: #F1F3F5;
-  --color-pro-silver: #AAB3BC;
-  --color-pro-amber: #E9A23B;
-  --color-pro-burgundy: #8F3548;
-  --color-pro-green: #269B78;
+  --color-fg-amber: #E8B86D;
+  --color-fg-mint: #72C8BD;
+  --color-fg-lavender: #A9A0E8;
+  --color-fg-coral: #F08B79;
+  --color-fg-cyan: #64C9E8;
+  --color-fg-indigo: #333C63;
 
-  /* Researcher Scientific Palette */
-  --color-research-indigo: #222A48;
-  --color-research-purple: #8065C8;
-  --color-research-teal: #35AFA3;
-  --color-research-lavender: #E8E1F6;
-  --color-research-white: #F7F5FA;
+  --color-fg-text-main: #F2F0EA;
+  --color-fg-text-secondary: #A6B1B8;
+  --color-fg-text-muted: #74818B;
 
-  /* X-Ray Workspace High-Contrast Radiology Palette */
-  --color-xray-black: #101316;
-  --color-xray-grey: #AAB2BA;
-  --color-xray-white: #F5F6F7;
-  --color-xray-amber: #F0A43A;
-  --color-xray-red: #E05B61;
-  --color-xray-green: #35A77A;
+  --color-fg-border: rgba(255, 255, 255, 0.08);
 
-  /* Administrator System Governance Palette */
-  --color-admin-slate: #202C35;
-  --color-admin-emerald: #43A78A;
-  --color-admin-gold: #D4AB68;
-  --color-admin-grey: #B9C5CC;
+  /* Legacy Color Mapping for Backward Compatibility */
+  --color-midnight-navy: #101820;
+  --color-deep-slate: #18232D;
+  --color-electric-cyan: #64C9E8;
+  --color-clinical-teal: #72C8BD;
+  --color-emerald-accent: #72C8BD;
+  --color-coral-accent: #F08B79;
+  --color-orange-accent: #E8B86D;
+  --color-purple-accent: #A9A0E8;
+  --color-gold-accent: #E8B86D;
+  --color-cream-accent: #F2F0EA;
+  --color-clinical-white: #F2F0EA;
+  --color-clinical-grey: #A6B1B8;
 
-  /* Report Document Palette */
-  --color-report-paper: #FAFAF7;
-  --color-report-graphite: #272A2E;
-  --color-report-burgundy: #7E343F;
-  --color-report-green: #54816C;
-
-  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   --u: min(calc(100vw / 1440), calc(100vh / 900));
-  --stage: #150A05;
-  --glow: #20252B;
-  --ink: #FFF8F0;
-  --apricot: #E9A23B;
-  --muted: rgba(255, 248, 240, 0.75);
-  --line: rgba(233, 162, 59, 0.3);
-  --cream: #FFF8F0;
-  --cream-ink: #150A05;
+  --stage: #101820;
+  --glow: #18232D;
+  --ink: #F2F0EA;
+  --apricot: #E8B86D;
+  --muted: rgba(242, 240, 234, 0.75);
+  --line: rgba(255, 255, 255, 0.08);
+  --cream: #F2F0EA;
+  --cream-ink: #101820;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @layer base {
   html {
-    background-color: #150A05;
-    color: #FFF8F0;
+    background-color: #101820;
+    color: #F2F0EA;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
@@ -76,30 +67,30 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #E9A23B;
+    outline: 2px solid #E8B86D;
     outline-offset: 2px;
   }
 }
 
 /* FEATURE-SPECIFIC THEME SCOPES */
 .pro-dashboard-theme {
-  background-color: #20252B !important;
-  color: #F1F3F5 !important;
+  background-color: #101820 !important;
+  color: #F2F0EA !important;
 }
 
 .xray-workspace-theme {
-  background-color: #101316 !important;
-  color: #F5F6F7 !important;
+  background-color: #0B1017 !important;
+  color: #F2F0EA !important;
 }
 
 .researcher-theme {
-  background-color: #222A48 !important;
-  color: #F7F5FA !important;
+  background-color: #101820 !important;
+  color: #F2F0EA !important;
 }
 
 .admin-theme {
-  background-color: #202C35 !important;
-  color: #F3F6F5 !important;
+  background-color: #101820 !important;
+  color: #F2F0EA !important;
 }
 
 .report-document-theme {
@@ -111,72 +102,72 @@
 .technology-section {
   background-color: #071421 !important;
   color: #F4F7FA !important;
-  background-image: radial-gradient(ellipse 75% 50% at 20% 20%, rgba(0, 213, 255, 0.15), transparent 70%), radial-gradient(ellipse 60% 50% at 80% 80%, rgba(25, 185, 165, 0.12), transparent 60%) !important;
+  background-image: radial-gradient(ellipse 75% 50% at 20% 20%, rgba(100, 201, 232, 0.15), transparent 70%), radial-gradient(ellipse 60% 50% at 80% 80%, rgba(114, 200, 189, 0.12), transparent 60%) !important;
 }
 
 .research-section {
-  background-color: #21143D !important;
-  color: #F7F5FF !important;
-  background-image: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(139, 114, 255, 0.25), transparent 75%), linear-gradient(180deg, #21143D 0%, #160c2b 100%) !important;
+  background-color: #18232D !important;
+  color: #F2F0EA !important;
+  background-image: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(169, 160, 232, 0.25), transparent 75%), linear-gradient(180deg, #18232D 0%, #101820 100%) !important;
 }
 
 .how-it-works-section {
-  background-color: #102D25 !important;
-  color: #F7FBF8 !important;
-  background-image: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(56, 217, 150, 0.2), transparent 75%), linear-gradient(180deg, #102D25 0%, #0a1f1a 100%) !important;
+  background-color: #101820 !important;
+  color: #F2F0EA !important;
+  background-image: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(114, 200, 189, 0.2), transparent 75%), linear-gradient(180deg, #101820 0%, #0B1017 100%) !important;
 }
 
 .about-section {
-  background-color: #351522 !important;
-  color: #FFF0E8 !important;
-  background-image: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(255, 100, 124, 0.2), transparent 75%), linear-gradient(180deg, #351522 0%, #240d16 100%) !important;
+  background-color: #18232D !important;
+  color: #F2F0EA !important;
+  background-image: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(240, 139, 121, 0.2), transparent 75%), linear-gradient(180deg, #18232D 0%, #101820 100%) !important;
 }
 
 /* Multicolour Gradient Utility Classes */
 .grad-primary {
-  background: linear-gradient(135deg, #150A05 0%, #E9A23B 100%);
+  background: linear-gradient(135deg, #101820 0%, #E8B86D 100%);
 }
 
 .grad-secondary {
-  background: linear-gradient(135deg, #D97835 0%, #269B78 100%);
+  background: linear-gradient(135deg, #18232D 0%, #72C8BD 100%);
 }
 
 .grad-warning {
-  background: linear-gradient(135deg, #8F3548 0%, #E9A23B 100%);
+  background: linear-gradient(135deg, #F08B79 0%, #E8B86D 100%);
 }
 
 .grad-ai {
-  background: linear-gradient(135deg, #E9A23B 0%, #D97835 100%);
+  background: linear-gradient(135deg, #E8B86D 0%, #64C9E8 100%);
 }
 
 .grad-cta {
-  background: linear-gradient(135deg, #E9A23B 0%, #FFF8F0 100%);
+  background: linear-gradient(135deg, #E8B86D 0%, #F2F0EA 100%);
 }
 
 .grad-info {
-  background: linear-gradient(135deg, #20252B 0%, #150A05 100%);
+  background: linear-gradient(135deg, #202E39 0%, #101820 100%);
 }
 
 .text-grad-ai {
-  background: linear-gradient(135deg, #E9A23B 0%, #D97835 100%);
+  background: linear-gradient(135deg, #E8B86D 0%, #64C9E8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-grad-secondary {
-  background: linear-gradient(135deg, #E9A23B 0%, #269B78 100%);
+  background: linear-gradient(135deg, #E8B86D 0%, #72C8BD 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-grad-warning {
-  background: linear-gradient(135deg, #8F3548 0%, #E9A23B 100%);
+  background: linear-gradient(135deg, #F08B79 0%, #E8B86D 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-grad-cta {
-  background: linear-gradient(135deg, #E9A23B 0%, #FFF8F0 100%);
+  background: linear-gradient(135deg, #E8B86D 0%, #F2F0EA 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -309,7 +300,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(21, 10, 5, 0) 55%, rgba(21, 10, 5, 0.42) 100%);
+  background: linear-gradient(180deg, rgba(16, 24, 32, 0) 55%, rgba(16, 24, 32, 0.42) 100%);
 }
 
 .head-ms {
@@ -318,7 +309,7 @@
   left: calc(44 * var(--u));
   right: calc(44 * var(--u));
   bottom: calc(320 * var(--u));
-  font: 500 calc(96 * var(--u)) / 1 "Inter", "Manrope", system-ui, sans-serif;
+  font: 500 calc(96 * var(--u)) / 1 "Inter", "Space Grotesk", system-ui, sans-serif;
   letter-spacing: -0.035em;
   color: var(--ink);
   mix-blend-mode: difference;
@@ -364,7 +355,7 @@
   flex: none;
   border: 1px solid var(--line);
   border-radius: calc(7 * var(--u));
-  background: rgba(21, 10, 5, 0.55);
+  background: rgba(16, 24, 32, 0.55);
 }
 
 .sq-ms svg {
@@ -397,7 +388,7 @@
   border-radius: calc(14 * var(--u));
   background: var(--cream);
   color: var(--cream-ink);
-  font: 600 calc(16 * var(--u)) / 1 "Inter", "DM Sans", sans-serif;
+  font: 600 calc(16 * var(--u)) / 1 "Inter", "Space Grotesk", sans-serif;
   transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
