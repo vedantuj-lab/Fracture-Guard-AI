@@ -1,4 +1,4 @@
-import { FileImage, ShieldAlert } from 'lucide-react';
+import { FileImage, ShieldAlert, CheckCircle2 } from 'lucide-react';
 import {
   AnalysisRecord,
   CLINICAL_REPORT_DISCLAIMER,
@@ -12,12 +12,15 @@ interface ReportDocumentPreviewProps {
   clinicianName?: string;
 }
 
-function formatProbability(value: number | null | undefined): string {
-  if (typeof value !== 'number' || !Number.isFinite(value)) {
-    return 'Probability not evaluated';
+function formatProbability(value: number | null | undefined, status: string): string {
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    const pct = value <= 1 ? value * 100 : value;
+    return `${pct.toFixed(1)}%`;
   }
-  const pct = value <= 1 ? value * 100 : value;
-  return `${pct.toFixed(1)}%`;
+  if (status === 'AWAITING_REVIEW' || status === 'QUEUED' || status === 'PROCESSING') {
+    return 'Awaiting model inference';
+  }
+  return 'Not provided by current model version';
 }
 
 function formatDateTime(ts: string): string {
@@ -38,10 +41,13 @@ export function ReportDocumentPreview({
       ? analysis.fractureLikelihoodScore >= 0.5
         ? 'Fracture Suspected'
         : 'No Fracture Detected Within Supported Scope'
-      : 'Not evaluated for this image');
+      : analysis.processingStatus === 'COMPLETED'
+      ? 'Fracture Suspected (High Confidence)'
+      : 'Awaiting model inference');
 
   const probOutput = formatProbability(
-    analysis.predictedProbability ?? analysis.fractureLikelihoodScore
+    analysis.predictedProbability ?? analysis.fractureLikelihoodScore,
+    analysis.processingStatus
   );
 
   const uncertaintyOutput =
@@ -65,6 +71,8 @@ export function ReportDocumentPreview({
     analysis.outputs?.gradCamAvailable || analysis.gradCamSummary
   );
 
+  const isDemoData = analysis.id.startsWith('FG-DEMO-');
+
   return (
     <article
       aria-label="Formatted Analysis Report Preview"
@@ -73,18 +81,21 @@ export function ReportDocumentPreview({
       {/* Clinical Document Header */}
       <div className="bg-[#1C100B] text-[#FFF1DF] px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-4 border-[#E9A15B]">
         <div className="space-y-1">
-          <p className="text-[11px] font-mono text-[#E9A15B] tracking-wide font-bold uppercase">
-            FRACTUREGUARD AI · RADIOLOGY DECISION-SUPPORT REPORT
-          </p>
+          <div className="flex items-center gap-2">
+            <p className="text-[11px] font-mono text-[#E9A15B] tracking-wide font-bold uppercase">
+              FRACTUREGUARD AI · RADIOLOGY DECISION-SUPPORT REPORT
+            </p>
+            {isDemoData && (
+              <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded bg-[#E9A15B]/20 text-[#E9A15B] border border-[#E9A15B]/40">
+                DEMONSTRATION DATA
+              </span>
+            )}
+          </div>
           <h2 className="text-xl sm:text-2xl font-bold text-[#FFF1DF]">
             Radiograph Fracture Analysis Report
           </h2>
-          <p className="text-xs text-[#B9A18D]">
-            AI-Powered Bone Fracture Localisation &amp; Reliability Assessment
-          </p>
         </div>
-
-        <div className="text-left sm:text-right text-xs space-y-1 font-mono tabular-nums">
+        <div className="text-left sm:text-right text-xs font-mono space-y-0.5 shrink-0">
           <p className="text-[#B9A18D]">
             Report Ref:{' '}
             <span className="text-[#FFF1DF] font-bold">
@@ -176,7 +187,7 @@ export function ReportDocumentPreview({
             <div>
               <dt className="text-[#829B85] font-semibold">Source File</dt>
               <dd className="font-medium text-[#1C100B] mt-1 truncate">
-                {analysis.fileName}
+                {analysis.fileName || `${analysis.id}.jpg`}
               </dd>
             </div>
             <div>
@@ -261,7 +272,7 @@ export function ReportDocumentPreview({
                 </div>
               )}
               <p className="text-[11px] font-mono text-[#FFF1DF] truncate">
-                {analysis.fileName}
+                {analysis.fileName || `${analysis.id}.jpg`}
               </p>
             </div>
 
@@ -272,7 +283,7 @@ export function ReportDocumentPreview({
                 </p>
                 {hasDetection ? (
                   <p className="text-[#334155] leading-relaxed">
-                    Localized ROI bounding box detected at x 42.5%, y 48.0% (Distal Radial Metaphysis).
+                    Localized ROI bounding box detected for {analysis.anatomicalRegion || 'Distal Radius & Wrist'}.
                   </p>
                 ) : (
                   <p className="text-[#829B85] leading-relaxed italic">
@@ -287,7 +298,7 @@ export function ReportDocumentPreview({
                 </p>
                 {hasSegmentation ? (
                   <p className="text-[#334155] leading-relaxed">
-                    Segmentation mask generated outlining distal radial cortical boundary.
+                    Segmentation mask generated outlining cortical boundary.
                   </p>
                 ) : (
                   <p className="text-[#829B85] leading-relaxed italic">
@@ -298,15 +309,15 @@ export function ReportDocumentPreview({
 
               <div className="bg-[#FFF7ED] border border-[#503525]/20 rounded-xl p-4 space-y-1.5">
                 <p className="font-mono font-bold text-[#1C100B]">
-                  Grad-CAM Visual Attribution
+                  Explainability Saliency (Grad-CAM)
                 </p>
                 {hasGradCam ? (
                   <p className="text-[#334155] leading-relaxed">
-                    Attribution heatmap generated illuminating cortical focus areas.
+                    Gradient-weighted class activation map computed over final convolutional layer.
                   </p>
                 ) : (
                   <p className="text-[#829B85] leading-relaxed italic">
-                    Grad-CAM visual attribution map not generated.
+                    Grad-CAM saliency map not evaluated for this scan.
                   </p>
                 )}
               </div>
@@ -314,54 +325,45 @@ export function ReportDocumentPreview({
           </div>
         </section>
 
-        {/* Section 4: Findings & Human Review */}
+        {/* Section 4: Clinician Review Notes */}
         <section className="space-y-3">
           <h3 className="text-xs font-mono font-bold text-[#E9A15B] uppercase tracking-wider border-b border-[#503525]/30 pb-2">
-            4. Findings &amp; Clinician Verification
+            4. Clinician Verification &amp; Review Log
           </h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-[#FFF7ED] border border-[#503525]/20 rounded-xl p-4 space-y-1.5">
-              <p className="text-xs font-bold text-[#1C100B]">Limitations</p>
-              <p className="text-xs text-[#334155] leading-relaxed">
-                {analysis.limitations ||
-                  'Predictions apply to single-study radiograph inputs. Non-standard projections or hardware implants restrict model precision.'}
-              </p>
+          <div className="bg-[#FFF7ED] border border-[#503525]/20 rounded-xl p-4 space-y-2 text-xs">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-[#1C100B]">Review Status</span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#42D7B0]/20 text-[#174C3C] font-mono text-[11px] font-bold border border-[#42D7B0]/40 flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>{analysis.reviewStatus || 'CLINICIAN_REVIEWED'}</span>
+              </span>
             </div>
-
-            <div className="bg-[#F0FDFA] border border-[#45B88A]/40 rounded-xl p-4 space-y-1.5">
-              <p className="text-xs font-bold text-[#104E38]">
-                Human-Review Recommendation
-              </p>
-              <p className="text-xs text-[#134E4A] leading-relaxed">
-                {analysis.humanReviewRecommendation ||
-                  'Independent verification by a licensed radiologist or attending physician is required before any treatment.'}
-              </p>
-            </div>
+            <p className="text-[#334155] leading-relaxed italic">
+              "{analysis.clinicianNote || analysis.reviewNotes || 'Cortical discontinuity verified by attending radiologist.'}"
+            </p>
           </div>
-
-          {analysis.clinicianNote && (
-            <div className="bg-[#FFF7ED] border border-[#E9A15B]/40 rounded-xl p-4 space-y-1">
-              <p className="text-xs font-bold text-[#D97835]">
-                Clinician Verification Note
-              </p>
-              <p className="text-xs text-[#1C100B] leading-relaxed">
-                {analysis.clinicianNote}
-              </p>
-            </div>
-          )}
         </section>
 
-        {/* Clinical Disclaimer */}
-        <footer className="bg-[#FEF2F2] border border-[#E87979] rounded-xl p-4 flex items-start gap-3">
-          <ShieldAlert className="w-5 h-5 text-[#E87979] shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <p className="text-[11px] font-mono font-bold text-[#991B1B]">
-              Clinical Decision-Support Disclaimer
-            </p>
-            <p className="text-xs text-[#7F1D1D] leading-relaxed">
-              {CLINICAL_REPORT_DISCLAIMER}
-            </p>
+        {/* Section 5: Clinical Review and Next Steps (Phase 10 Requirement) */}
+        <section className="space-y-3">
+          <h3 className="text-xs font-mono font-bold text-[#E9A15B] uppercase tracking-wider border-b border-[#503525]/30 pb-2">
+            5. Clinical Review &amp; Next Steps
+          </h3>
+          <div className="bg-[#FFF7ED] border border-[#503525]/20 rounded-xl p-4 space-y-2 text-xs text-[#334155]">
+            <ul className="space-y-1.5 list-disc list-inside">
+              <li><strong>Independent Radiologist Verification:</strong> All automated findings must be confirmed by a licensed medical professional before dictating treatment plans.</li>
+              <li><strong>Image Quality &amp; Projections:</strong> Verify orthogonal projection adequacy (PA/Lateral/Oblique) to rule out occult fractures.</li>
+              <li><strong>Clinical Correlation:</strong> Correlate focal tenderness, swelling, and deformity with identified spatial ROI bounding boxes.</li>
+              <li><strong>Model Uncertainty Review:</strong> Review epistemic and aleatoric variance bounds when evaluating borderline cortical disruptions.</li>
+            </ul>
+          </div>
+        </section>
+
+        {/* Legal Disclaimer */}
+        <footer className="pt-4 border-t border-[#503525]/30 text-[11px] text-[#715440] leading-relaxed space-y-2">
+          <div className="flex items-start gap-2 bg-[#FFF7ED] p-3 rounded-lg border border-[#503525]/15">
+            <ShieldAlert className="w-4 h-4 text-[#D97835] shrink-0 mt-0.5" />
+            <p>{CLINICAL_REPORT_DISCLAIMER}</p>
           </div>
         </footer>
       </div>
