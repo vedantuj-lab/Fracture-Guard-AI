@@ -8,6 +8,7 @@ import secrets
 import sqlite3
 import time
 from typing import Optional
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Depends, Header, File, UploadFile, Form, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr
@@ -478,14 +479,18 @@ def init_db():
     conn.commit()
     conn.close()
 
-# Initialize Database Schema & Seed Data
-init_db()
+# FastAPI Lifespan Manager for Automatic Database Initialization
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    yield
 
 # Initialize FastAPI App
 app = FastAPI(
     title="FractureGuard AI Authentication & Medical API",
     description="FastAPI Backend for Musculoskeletal Radiography Intelligence Platform",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan
 )
 
 # CORS Configuration
@@ -622,6 +627,60 @@ def health_check():
         "database": "sqlite3 (fractureguard.db)",
         "timestamp": int(time.time())
     }
+
+@app.get("/api/demo/health")
+@app.get("/api/v1/demo/health")
+def get_demo_health():
+    """Backend Demo Readiness Endpoint reporting database connectivity and demo account seeding status."""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+
+        cursor.execute("SELECT COUNT(*) FROM users WHERE email = 'doctor.demo@fractureguard.ai'")
+        doc_exists = cursor.fetchone()[0] > 0
+
+        cursor.execute("SELECT COUNT(*) FROM users WHERE email = 'researcher.demo@fractureguard.ai'")
+        res_exists = cursor.fetchone()[0] > 0
+
+        cursor.execute("SELECT COUNT(*) FROM analyses")
+        analyses_count = cursor.fetchone()[0]
+
+        cursor.execute("SELECT COUNT(*) FROM datasets")
+        datasets_count = cursor.fetchone()[0]
+
+        cursor.execute("SELECT COUNT(*) FROM experiments")
+        experiments_count = cursor.fetchone()[0]
+
+        cursor.execute("SELECT COUNT(*) FROM research_reports")
+        reports_count = cursor.fetchone()[0]
+
+        conn.close()
+
+        demo_ready = doc_exists and res_exists and analyses_count > 0 and datasets_count > 0
+
+        return {
+            "status": "healthy" if demo_ready else "degraded",
+            "demo_ready": demo_ready,
+            "database": "sqlite3 (fractureguard.db)",
+            "accounts": {
+                "doctor_demo": doc_exists,
+                "researcher_demo": res_exists
+            },
+            "records": {
+                "analyses_count": analyses_count,
+                "datasets_count": datasets_count,
+                "experiments_count": experiments_count,
+                "reports_count": reports_count
+            },
+            "timestamp": int(time.time())
+        }
+    except Exception as e:
+        return {
+            "status": "error",
+            "demo_ready": False,
+            "detail": str(e),
+            "timestamp": int(time.time())
+        }
 
 @app.post("/api/auth/login")
 @app.post("/api/v1/auth/login")
