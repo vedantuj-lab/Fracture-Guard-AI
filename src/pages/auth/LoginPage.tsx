@@ -27,6 +27,7 @@ import {
   isRegistrationEnabled,
 } from '../../services/authService';
 import { ROLE_DASHBOARD_ROUTES, UserRole } from '../../types/auth';
+import { DemoCredentialsModal } from '../../components/auth/DemoCredentialsModal';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
