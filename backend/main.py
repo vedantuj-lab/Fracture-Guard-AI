@@ -524,9 +524,16 @@ class RegisterRequest(BaseModel):
 
 class CreateExperimentRequest(BaseModel):
     name: str
-    model_name: str
-    dataset_name: str
-    task_family: str
+    model_name: Optional[str] = None
+    model_id: Optional[str] = None
+    dataset_name: Optional[str] = None
+    dataset_id: Optional[str] = None
+    task_family: Optional[str] = None
+    task_type: Optional[str] = None
+    batch_size: Optional[int] = 32
+    learning_rate: Optional[float] = 0.001
+    epochs: Optional[int] = 50
+    split_ratio: Optional[str] = "80/10/10"
 
 class CreateReportRequest(BaseModel):
     title: str
@@ -1102,12 +1109,16 @@ def create_research_experiment(req: CreateExperimentRequest):
     cursor = conn.cursor()
 
     exp_id = f"FG-EXP-00{int(time.time()) % 1000}"
+    m_name = req.model_name or req.model_id or "DenseNet121 + Feature Pyramid"
+    d_name = req.dataset_name or req.dataset_id or "FracAtlas"
+    t_family = req.task_family or req.task_type or "CLASSIFICATION"
+
     cursor.execute(
         """
         INSERT INTO experiments (experiment_id, name, model_name, dataset_name, task_family, status, auroc, ece)
         VALUES (?, ?, ?, ?, ?, 'COMPLETED', 0.935, 0.028)
         """,
-        (exp_id, req.name, req.model_name, req.dataset_name, req.task_family)
+        (exp_id, req.name, m_name, d_name, t_family)
     )
     conn.commit()
     conn.close()
