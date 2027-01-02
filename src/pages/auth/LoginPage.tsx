@@ -36,14 +36,14 @@ const DEMO_CREDENTIALS = {
     email: 'doctor.demo@fractureguard.ai',
     password: 'FGDoctor@2026',
     role: 'MEDICAL_PROFESSIONAL' as UserRole,
-    description: 'X-ray analysis, spatial grounding & clinical reporting workstation.',
+    description: 'Arctic Clinical workstation for AI-assisted fracture analysis.',
   },
   researcher: {
     label: 'Researcher',
     email: 'researcher.demo@fractureguard.ai',
     password: 'FGResearch@2026',
     role: 'RESEARCHER' as UserRole,
-    description: 'Dataset intelligence, model evaluation & reliability lab.',
+    description: 'Quantum Violet laboratory for AI reliability & dataset research.',
   },
 };
 
@@ -144,28 +144,28 @@ export function LoginPage() {
   };
 
   // =========================================================================
-  // 1. AUTHENTICATION ENTRY STEP (Two Large Role Chooser Cards)
+  // 1. AUTHENTICATION ENTRY STEP (Two Distinct Workspaces Gateway)
   // =========================================================================
   if (authStep === 'ENTRY') {
     return (
-      <div className="min-h-screen bg-[#100A08] text-[#F4F5F3] flex flex-col justify-between p-6 sm:p-12 font-sans selection:bg-[#F5BD83]/30">
+      <div className="min-h-screen bg-[#101820] text-[#CBD5E1] flex flex-col justify-between p-6 sm:p-12 font-sans selection:bg-[#7DD3FC]/30">
         {/* Top Header */}
         <div className="max-w-7xl mx-auto w-full flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#142635] border border-[#F5BD83]/30 shadow-lg group-hover:border-[#F5BD83] transition-all">
-              <Activity className="w-5 h-5 text-[#F5BD83]" />
+            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#123B35] border border-[#7DD3FC]/30 shadow-lg group-hover:border-[#7DD3FC] transition-all">
+              <Activity className="w-5 h-5 text-[#7DD3FC]" />
             </div>
             <div className="flex flex-col">
               <span className="font-[family-name:var(--font-display)] text-lg font-bold text-white tracking-tight">
-                FractureGuard <span className="text-[#F5BD83]">AI</span>
+                FractureGuard <span className="text-[#7DD3FC]">AI</span>
               </span>
-              <span className="text-[10px] font-mono tracking-widest text-[#F5BD83]/80 uppercase -mt-0.5">
-                Medical Intelligence
+              <span className="text-[10px] font-mono tracking-widest text-[#34D399] uppercase -mt-0.5">
+                Medical Intelligence Gateway
               </span>
             </div>
           </Link>
-          <span className="px-3.5 py-1 rounded-full bg-[#142635] border border-[#F5BD83]/20 font-mono text-xs text-[#F5BD83]">
-            Workspace Gateway
+          <span className="px-3.5 py-1 rounded-full bg-[#123B35] border border-[#34D399]/30 font-mono text-xs text-[#34D399]">
+            Dual Authentication Gateway
           </span>
         </div>
 
@@ -175,46 +175,46 @@ export function LoginPage() {
             <h1 className="font-[family-name:var(--font-display)] text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
               Enter Your Intelligence Workspace
             </h1>
-            <p className="text-sm sm:text-base text-[#AAB8C0] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#CBD5E1]/80 leading-relaxed">
               Choose your workspace to access the specialized tools designed for your role.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-            {/* CARD 1: MEDICAL PROFESSIONAL */}
+            {/* CARD 1: MEDICAL PROFESSIONAL — ARCTIC CLINICAL */}
             <div
               onClick={() => setAuthStep('DOCTOR_LOGIN')}
-              className="group relative rounded-3xl overflow-hidden border border-[#F5BD83]/30 bg-gradient-to-b from-[#15100F] via-[#1A141D] to-[#100A08] p-8 flex flex-col justify-between space-y-8 shadow-[0_20px_50px_rgba(245,189,131,0.1)] hover:shadow-[0_20px_60px_rgba(245,189,131,0.25)] hover:border-[#F5BD83] transition-all duration-500 cursor-pointer transform hover:-translate-y-1"
+              className="group relative rounded-3xl overflow-hidden border border-[#7DD3FC]/30 bg-gradient-to-b from-[#101820] via-[#123B35] to-[#101820] p-8 flex flex-col justify-between space-y-8 shadow-[0_20px_50px_rgba(125,211,252,0.1)] hover:shadow-[0_20px_60px_rgba(52,211,153,0.25)] hover:border-[#34D399] transition-all duration-500 cursor-pointer transform hover:-translate-y-1"
             >
               <div className="relative z-10 space-y-4">
-                <div className="relative rounded-2xl overflow-hidden border border-[#F5BD83]/25 aspect-[16/9] shadow-xl">
+                <div className="relative rounded-2xl overflow-hidden border border-[#7DD3FC]/25 aspect-[16/9] shadow-xl">
                   <img
                     src="/src/assets/images/hero_radiograph_wrist_1798207251449.jpg"
-                    alt="Clinical Radiography Intelligence"
+                    alt="Arctic Clinical Radiography Workstation"
                     className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#15100F] via-transparent to-transparent opacity-80" />
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#15100F]/90 border border-[#F5BD83]/40 text-[10px] font-mono font-bold text-[#F5BD83] uppercase tracking-wider flex items-center gap-1.5">
-                    <Stethoscope className="w-3.5 h-3.5" />
-                    <span>Clinical Workstation</span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#101820] via-transparent to-transparent opacity-80" />
+                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#101820]/90 border border-[#7DD3FC]/40 text-[10px] font-mono font-bold text-[#7DD3FC] uppercase tracking-wider flex items-center gap-1.5">
+                    <Stethoscope className="w-3.5 h-3.5 text-[#34D399]" />
+                    <span>Arctic Clinical</span>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-white group-hover:text-[#F5BD83] transition-colors">
+                  <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-white group-hover:text-[#7DD3FC] transition-colors">
                     Medical Professional
                   </h2>
-                  <p className="text-xs text-[#AAB8C0] leading-relaxed">
+                  <p className="text-xs text-[#CBD5E1] leading-relaxed">
                     AI-assisted radiographic analysis, clinical review and explainable fracture intelligence.
                   </p>
                 </div>
               </div>
 
-              <div className="relative z-10 pt-4 border-t border-[#F5BD83]/20 flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-[#42D7B0]">Amber &amp; Teal Palette</span>
+              <div className="relative z-10 pt-4 border-t border-[#7DD3FC]/20 flex items-center justify-between">
+                <span className="text-xs font-mono font-bold text-[#34D399]">Glacier Blue &amp; Emerald</span>
                 <button
                   type="button"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#F5BD83] text-[#15100F] text-xs font-bold shadow group-hover:bg-[#F2A65A] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#7DD3FC] to-[#34D399] text-[#101820] text-xs font-bold shadow group-hover:brightness-110 transition-colors"
                 >
                   <span>Enter Workspace</span>
                   <ArrowRight className="w-4 h-4" />
@@ -222,40 +222,40 @@ export function LoginPage() {
               </div>
             </div>
 
-            {/* CARD 2: RESEARCHER */}
+            {/* CARD 2: RESEARCHER — QUANTUM VIOLET */}
             <div
               onClick={() => setAuthStep('RESEARCHER_LOGIN')}
-              className="group relative rounded-3xl overflow-hidden border border-[#A99AEF]/30 bg-gradient-to-b from-[#11182B] via-[#191938] to-[#100A08] p-8 flex flex-col justify-between space-y-8 shadow-[0_20px_50px_rgba(169,154,239,0.1)] hover:shadow-[0_20px_60px_rgba(169,154,239,0.25)] hover:border-[#A99AEF] transition-all duration-500 cursor-pointer transform hover:-translate-y-1"
+              className="group relative rounded-3xl overflow-hidden border border-[#A99AEF]/30 bg-gradient-to-b from-[#17132F] via-[#2A1F4D] to-[#17132F] p-8 flex flex-col justify-between space-y-8 shadow-[0_20px_50px_rgba(232,121,249,0.12)] hover:shadow-[0_20px_60px_rgba(71,118,230,0.3)] hover:border-[#E879F9] transition-all duration-500 cursor-pointer transform hover:-translate-y-1"
             >
               <div className="relative z-10 space-y-4">
-                <div className="relative rounded-2xl overflow-hidden border border-[#A99AEF]/25 aspect-[16/9] shadow-xl">
+                <div className="relative rounded-2xl overflow-hidden border border-[#E879F9]/25 aspect-[16/9] shadow-xl">
                   <img
                     src="/src/assets/images/research_radiology_lab_1798207254292.jpg"
-                    alt="Scientific AI Research Laboratory"
+                    alt="Quantum Violet AI Research Laboratory"
                     className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#11182B] via-transparent to-transparent opacity-80" />
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#11182B]/90 border border-[#A99AEF]/40 text-[10px] font-mono font-bold text-[#A99AEF] uppercase tracking-wider flex items-center gap-1.5">
-                    <Microscope className="w-3.5 h-3.5" />
-                    <span>Research Laboratory</span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#17132F] via-transparent to-transparent opacity-80" />
+                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#17132F]/90 border border-[#E879F9]/40 text-[10px] font-mono font-bold text-[#F0ABFC] uppercase tracking-wider flex items-center gap-1.5">
+                    <Microscope className="w-3.5 h-3.5 text-[#E879F9]" />
+                    <span>Quantum Violet</span>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-white group-hover:text-[#A99AEF] transition-colors">
+                  <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-white group-hover:text-[#F0ABFC] transition-colors">
                     Researcher
                   </h2>
-                  <p className="text-xs text-[#AAB8C0] leading-relaxed">
+                  <p className="text-xs text-[#E8EEFF]/80 leading-relaxed">
                     Scientific experimentation, dataset intelligence and model reliability evaluation.
                   </p>
                 </div>
               </div>
 
-              <div className="relative z-10 pt-4 border-t border-[#A99AEF]/20 flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-[#19C8E5]">Lavender &amp; Cyan Palette</span>
+              <div className="relative z-10 pt-4 border-t border-[#E879F9]/20 flex items-center justify-between">
+                <span className="text-xs font-mono font-bold text-[#E879F9]">Electric Blue &amp; Magenta</span>
                 <button
                   type="button"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#A99AEF] text-[#11182B] text-xs font-bold shadow group-hover:bg-[#9684E8] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#4776E6] via-[#E879F9] to-[#F0ABFC] text-[#17132F] text-xs font-bold shadow group-hover:brightness-110 transition-colors"
                 >
                   <span>Enter Laboratory</span>
                   <ArrowRight className="w-4 h-4" />
@@ -267,120 +267,118 @@ export function LoginPage() {
 
         {/* Footer */}
         <div className="max-w-7xl mx-auto w-full text-center text-xs text-[#71838C]">
-          FractureGuard AI · Unified Authentication &amp; Role-Scoped Intelligence Gateway
+          FractureGuard AI · Dual Authentication &amp; Specialized Role Palette Architecture
         </div>
       </div>
     );
   }
 
   // =========================================================================
-  // 2. MEDICAL PROFESSIONAL LOGIN (Amber #F5BD83 + Burgundy #803D4A + Teal #42D7B0)
+  // 2. MEDICAL PROFESSIONAL LOGIN (ARCTIC CLINICAL PALETTE)
+  // Palette: #101820 (Obsidian) | #7DD3FC (Glacier Blue) | #34D399 (Emerald) | #CBD5E1 (Silver) | #123B35 (Deep Forest)
   // =========================================================================
   if (authStep === 'DOCTOR_LOGIN') {
     return (
-      <div className="min-h-screen bg-[#15100F] text-[#F4F0E9] flex flex-col lg:flex-row font-sans overflow-hidden selection:bg-[#F5BD83]/30">
-        {/* LEFT PANEL — MEDICAL VISUAL EXPERIENCE (52% Width) */}
-        <div className="lg:w-[52%] relative bg-gradient-to-br from-[#15100F] via-[#21161D] to-[#15100F] border-b lg:border-b-0 lg:border-r border-[#F5BD83]/20 flex flex-col justify-between p-8 lg:p-12 overflow-hidden min-h-[500px]">
-          {/* Warm Amber & Burgundy Radial Lighting */}
+      <div className="min-h-screen bg-[#101820] text-[#CBD5E1] flex flex-col lg:flex-row font-sans overflow-hidden selection:bg-[#7DD3FC]/30">
+        {/* LEFT PANEL — ARCTIC CLINICAL VISUAL EXPERIENCE (52% Width) */}
+        <div className="lg:w-[52%] relative bg-gradient-to-br from-[#101820] via-[#123B35] to-[#101820] border-b lg:border-b-0 lg:border-r border-[#7DD3FC]/20 flex flex-col justify-between p-8 lg:p-12 overflow-hidden min-h-[500px]">
+          {/* Glacier Blue & Emerald Radial Glow */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_75%_60%_at_30%_30%,rgba(245,189,131,0.18),transparent_70%),radial-gradient(ellipse_50%_50%_at_80%_80%,rgba(128,61,74,0.35),transparent)]"
+            className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_75%_60%_at_30%_30%,rgba(125,211,252,0.18),transparent_70%),radial-gradient(ellipse_50%_50%_at_80%_80%,rgba(52,211,153,0.22),transparent)]"
           />
 
-          {/* Top Brand Header */}
+          {/* Top Header */}
           <div className="relative z-10 flex items-center justify-between gap-4">
             <button
               type="button"
               onClick={() => setAuthStep('ENTRY')}
-              className="inline-flex items-center gap-2 text-xs font-mono text-[#F5BD83] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs font-mono text-[#7DD3FC] hover:underline cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Switch Role</span>
+              <span>Switch Workspace</span>
             </button>
-            <span className="px-3 py-1 rounded-full bg-[#803D4A]/40 border border-[#F5BD83]/30 font-mono text-xs text-[#F5BD83]">
-              Clinical Radiography Station
+            <span className="px-3.5 py-1 rounded-full bg-[#123B35] border border-[#34D399]/40 font-mono text-xs text-[#34D399] font-bold">
+              Arctic Clinical Workstation
             </span>
           </div>
 
           {/* Center Visual Radiograph & Scanning Animation */}
           <div className="relative z-10 my-8 space-y-6">
-            <div className="relative rounded-3xl overflow-hidden border border-[#F5BD83]/30 bg-[#15100F] aspect-[16/9] shadow-2xl group">
+            <div className="relative rounded-3xl overflow-hidden border border-[#7DD3FC]/35 bg-[#101820] aspect-[16/9] shadow-2xl group">
               <img
                 src="/src/assets/images/hero_radiograph_wrist_1798207251449.jpg"
-                alt="Medical Radiography Study"
+                alt="Arctic Radiography Workstation"
                 className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#42D7B0] to-transparent shadow-[0_0_15px_#42D7B0] animate-pulse top-1/2" />
-              <div className="absolute top-[40%] left-[44%] w-[18%] h-[28%] border-2 border-[#F5BD83] bg-[#F5BD83]/15 rounded flex items-start p-1 shadow-[0_0_20px_rgba(245,189,131,0.4)]">
-                <span className="text-[9px] font-mono font-bold bg-[#15100F] text-[#F5BD83] px-1 rounded border border-[#F5BD83]/40">
-                  Cortical Discontinuity
+              <div className="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#7DD3FC] to-transparent shadow-[0_0_15px_#7DD3FC] animate-pulse top-1/2" />
+              <div className="absolute top-[40%] left-[44%] w-[18%] h-[28%] border-2 border-[#34D399] bg-[#34D399]/15 rounded flex items-start p-1 shadow-[0_0_20px_rgba(52,211,153,0.4)]">
+                <span className="text-[9px] font-mono font-bold bg-[#101820] text-[#34D399] px-1 rounded border border-[#34D399]/40">
+                  Distal Radius Cortical Discontinuity
                 </span>
               </div>
             </div>
 
             <div className="space-y-3">
               <h1 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-                Clinical Intelligence.<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F5BD83] via-[#F4F0E9] to-[#42D7B0]">
-                  Beyond Conventional Imaging.
-                </span>
+                Precision Begins With Every Scan.
               </h1>
-              <p className="text-xs sm:text-sm text-[#F4F0E9]/80 leading-relaxed max-w-xl">
-                Explore AI-assisted fracture analysis, anatomical localisation and uncertainty-aware clinical review.
+              <p className="text-xs sm:text-sm text-[#CBD5E1]/90 leading-relaxed max-w-xl">
+                Access your clinical intelligence workspace for AI-assisted radiographic analysis and explainable fracture review.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <div className="p-3.5 rounded-2xl bg-[#803D4A]/30 border border-[#F5BD83]/20 space-y-1">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#F5BD83]">
+              <div className="p-3.5 rounded-2xl bg-[#123B35]/60 border border-[#7DD3FC]/25 space-y-1">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#7DD3FC]">
                   <Stethoscope className="w-3.5 h-3.5" />
                   <span>01 · RADIOGRAPHY</span>
                 </div>
-                <p className="text-[11px] text-[#F4F0E9]/70">AI-assisted screening.</p>
+                <p className="text-[11px] text-[#CBD5E1]/70">AI-assisted screening.</p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#803D4A]/30 border border-[#42D7B0]/20 space-y-1">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#42D7B0]">
+              <div className="p-3.5 rounded-2xl bg-[#123B35]/60 border border-[#34D399]/25 space-y-1">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#34D399]">
                   <Crosshair className="w-3.5 h-3.5" />
                   <span>02 · LOCALISATION</span>
                 </div>
-                <p className="text-[11px] text-[#F4F0E9]/70">2D ROI bounding box.</p>
+                <p className="text-[11px] text-[#CBD5E1]/70">Explainable ROI bounds.</p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#803D4A]/30 border border-[#F5BD83]/20 space-y-1">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#F5BD83]">
+              <div className="p-3.5 rounded-2xl bg-[#123B35]/60 border border-[#7DD3FC]/25 space-y-1">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#7DD3FC]">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>03 · CLINICAL REVIEW</span>
                 </div>
-                <p className="text-[11px] text-[#F4F0E9]/70">Clinician verification.</p>
+                <p className="text-[11px] text-[#CBD5E1]/70">Clinician verification.</p>
               </div>
             </div>
           </div>
 
-          <div className="relative z-10 pt-4 border-t border-[#F5BD83]/15 text-[11px] text-[#F4F0E9]/60">
+          <div className="relative z-10 pt-4 border-t border-[#7DD3FC]/15 text-[11px] text-[#CBD5E1]/60">
             Clinical decision support prototype. Not a standalone diagnostic system.
           </div>
         </div>
 
-        {/* RIGHT PANEL — DOCTOR LOGIN FORM (48% Width) */}
-        <div className="lg:w-[48%] relative bg-[#15100F] flex flex-col justify-between p-6 sm:p-10 lg:p-12 overflow-y-auto">
+        {/* RIGHT PANEL — CLINICAL LOGIN FORM (48% Width) */}
+        <div className="lg:w-[48%] relative bg-[#101820] flex flex-col justify-between p-6 sm:p-10 lg:p-12 overflow-y-auto">
           <div className="max-w-md mx-auto w-full space-y-6 my-auto">
             <div className="space-y-1.5">
               <h2 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-extrabold text-white">
-                Welcome, Medical Professional
+                Clinical Workspace
               </h2>
-              <p className="text-xs sm:text-sm text-[#F4F0E9]/70">
-                Access your clinical radiography workspace.
+              <p className="text-xs sm:text-sm text-[#CBD5E1]/70">
+                Securely access your medical professional account.
               </p>
             </div>
 
             {/* Authentication Form Card */}
-            <div className="bg-[#21161D] border border-[#F5BD83]/25 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 backdrop-blur-xl">
+            <div className="bg-[#101820]/90 border border-[#34D399]/30 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 backdrop-blur-xl">
               <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                 <div>
                   <label
                     htmlFor="doctor-email"
-                    className="block text-xs font-semibold text-[#F4F0E9] mb-1.5"
+                    className="block text-xs font-semibold text-[#CBD5E1] mb-1.5"
                   >
                     Email Address
                   </label>
@@ -394,10 +392,10 @@ export function LoginPage() {
                       if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: undefined }));
                     }}
                     placeholder="doctor@hospital.org"
-                    className="w-full px-4 py-3 rounded-xl bg-[#15100F] border border-[#F5BD83]/20 text-xs sm:text-sm text-white placeholder:text-[#F4F0E9]/40 focus:border-[#F5BD83] focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-[#0B1017] border border-[#7DD3FC]/20 text-xs sm:text-sm text-white placeholder:text-[#CBD5E1]/40 focus:border-[#34D399] focus:outline-none transition-colors"
                   />
                   {fieldErrors.email && (
-                    <p className="mt-1.5 text-xs text-[#803D4A]" role="alert">
+                    <p className="mt-1.5 text-xs text-[#F17886]" role="alert">
                       {fieldErrors.email}
                     </p>
                   )}
@@ -407,11 +405,11 @@ export function LoginPage() {
                   <div className="flex items-center justify-between mb-1.5">
                     <label
                       htmlFor="doctor-password"
-                      className="block text-xs font-semibold text-[#F4F0E9]"
+                      className="block text-xs font-semibold text-[#CBD5E1]"
                     >
                       Password
                     </label>
-                    <Link to="/forgot-password" className="text-xs text-[#F5BD83] hover:underline">
+                    <Link to="/forgot-password" className="text-xs text-[#7DD3FC] hover:underline">
                       Forgot password?
                     </Link>
                   </div>
@@ -426,34 +424,34 @@ export function LoginPage() {
                         if (fieldErrors.password) setFieldErrors((prev) => ({ ...prev, password: undefined }));
                       }}
                       placeholder="Enter password"
-                      className="w-full pl-4 pr-11 py-3 rounded-xl bg-[#15100F] border border-[#F5BD83]/20 text-xs sm:text-sm text-white placeholder:text-[#F4F0E9]/40 focus:border-[#F5BD83] focus:outline-none transition-colors"
+                      className="w-full pl-4 pr-11 py-3 rounded-xl bg-[#0B1017] border border-[#7DD3FC]/20 text-xs sm:text-sm text-white placeholder:text-[#CBD5E1]/40 focus:border-[#34D399] focus:outline-none transition-colors"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-[#F4F0E9]/60 hover:text-white cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-[#CBD5E1]/60 hover:text-white cursor-pointer"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
                   {fieldErrors.password && (
-                    <p className="mt-1.5 text-xs text-[#803D4A]" role="alert">
+                    <p className="mt-1.5 text-xs text-[#F17886]" role="alert">
                       {fieldErrors.password}
                     </p>
                   )}
                 </div>
 
                 <div className="flex items-center justify-between gap-4 pt-1">
-                  <label className="inline-flex items-center gap-2 text-xs text-[#F4F0E9]/70 cursor-pointer select-none">
+                  <label className="inline-flex items-center gap-2 text-xs text-[#CBD5E1]/70 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="w-4 h-4 rounded border-[#F5BD83]/30 bg-[#15100F] accent-[#F5BD83] cursor-pointer"
+                      className="w-4 h-4 rounded border-[#7DD3FC]/30 bg-[#0B1017] accent-[#34D399] cursor-pointer"
                     />
                     <span>Remember me</span>
                   </label>
-                  <Link to="/verify-email" className="text-xs text-[#F4F0E9]/60 hover:text-white">
+                  <Link to="/verify-email" className="text-xs text-[#CBD5E1]/60 hover:text-white">
                     Verify email
                   </Link>
                 </div>
@@ -461,9 +459,9 @@ export function LoginPage() {
                 {formError && (
                   <div
                     role="alert"
-                    className="bg-[#803D4A]/30 border border-[#803D4A] rounded-xl p-3.5 flex items-start gap-2.5 text-xs text-white"
+                    className="bg-[#123B35] border border-[#34D399] rounded-xl p-3.5 flex items-start gap-2.5 text-xs text-white"
                   >
-                    <AlertCircle className="w-4 h-4 text-[#F5BD83] shrink-0 mt-0.5" />
+                    <AlertCircle className="w-4 h-4 text-[#7DD3FC] shrink-0 mt-0.5" />
                     <span>{formError}</span>
                   </div>
                 )}
@@ -471,7 +469,7 @@ export function LoginPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#F5BD83] via-[#F2A65A] to-[#F4F0E9] text-[#15100F] text-xs font-bold shadow-lg disabled:opacity-60 transition-all inline-flex items-center justify-center gap-2 cursor-pointer mt-2"
+                  className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#7DD3FC] to-[#34D399] text-[#101820] text-xs font-bold shadow-lg disabled:opacity-60 transition-all inline-flex items-center justify-center gap-2 cursor-pointer mt-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -493,7 +491,7 @@ export function LoginPage() {
               <button
                 type="button"
                 onClick={() => setShowDemoModal(true)}
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-[#F5BD83] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-[#7DD3FC] hover:underline cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Exploring FractureGuard AI? Explore Demo Access</span>
@@ -506,16 +504,17 @@ export function LoginPage() {
   }
 
   // =========================================================================
-  // 3. RESEARCHER LOGIN (Lavender #A99AEF + Cyan #19C8E5 + Violet #55418B + Mint #72DCC1)
+  // 3. RESEARCHER LOGIN (QUANTUM VIOLET PALETTE)
+  // Palette: #17132F (Deep Indigo) | #4776E6 (Electric Blue) | #E879F9 (Neon Magenta) | #F0ABFC (Soft Pink) | #E8EEFF (Ice White)
   // =========================================================================
   return (
-    <div className="min-h-screen bg-[#11182B] text-[#F7F5FA] flex flex-col lg:flex-row font-sans overflow-hidden selection:bg-[#A99AEF]/30">
-      {/* LEFT PANEL — SCIENTIFIC RESEARCH VISUAL (52% Width) */}
-      <div className="lg:w-[52%] relative bg-gradient-to-br from-[#11182B] via-[#1A1838] to-[#11182B] border-b lg:border-b-0 lg:border-r border-[#A99AEF]/25 flex flex-col justify-between p-8 lg:p-12 overflow-hidden min-h-[500px]">
-        {/* Violet & Cyan Atmospheric Radial Glow */}
+    <div className="min-h-screen bg-[#17132F] text-[#E8EEFF] flex flex-col lg:flex-row font-sans overflow-hidden selection:bg-[#E879F9]/30">
+      {/* LEFT PANEL — QUANTUM VIOLET SCIENTIFIC EXPERIENCE (52% Width) */}
+      <div className="lg:w-[52%] relative bg-gradient-to-br from-[#17132F] via-[#2A1F4D] to-[#17132F] border-b lg:border-b-0 lg:border-r border-[#E879F9]/25 flex flex-col justify-between p-8 lg:p-12 overflow-hidden min-h-[500px]">
+        {/* Neon Magenta & Soft Pink Atmospheric Glow */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_75%_60%_at_30%_30%,rgba(169,154,239,0.2),transparent_70%),radial-gradient(ellipse_50%_50%_at_80%_80%,rgba(25,200,229,0.18),transparent)]"
+          className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_75%_60%_at_30%_30%,rgba(232,121,249,0.22),transparent_70%),radial-gradient(ellipse_50%_50%_at_80%_80%,rgba(71,118,230,0.25),transparent)]"
         />
 
         {/* Top Header */}
@@ -523,90 +522,87 @@ export function LoginPage() {
           <button
             type="button"
             onClick={() => setAuthStep('ENTRY')}
-            className="inline-flex items-center gap-2 text-xs font-mono text-[#A99AEF] hover:underline cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-mono text-[#F0ABFC] hover:underline cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Switch Role</span>
+            <span>Switch Workspace</span>
           </button>
-          <span className="px-3 py-1 rounded-full bg-[#55418B]/50 border border-[#A99AEF]/30 font-mono text-xs text-[#A99AEF]">
-            Scientific AI Research Lab
+          <span className="px-3.5 py-1 rounded-full bg-[#2A1F4D] border border-[#E879F9]/40 font-mono text-xs text-[#F0ABFC] font-bold">
+            Quantum Violet Research Lab
           </span>
         </div>
 
         {/* Center Visual AI Research Lab Image & Light Trails */}
         <div className="relative z-10 my-8 space-y-6">
-          <div className="relative rounded-3xl overflow-hidden border border-[#A99AEF]/30 bg-[#11182B] aspect-[16/9] shadow-2xl group">
+          <div className="relative rounded-3xl overflow-hidden border border-[#E879F9]/35 bg-[#17132F] aspect-[16/9] shadow-2xl group">
             <img
               src="/src/assets/images/research_radiology_lab_1798207254292.jpg"
-              alt="Scientific AI Research Laboratory"
+              alt="Quantum Violet AI Research Laboratory"
               className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#11182B] via-transparent to-transparent opacity-80" />
-            <div className="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-[#11182B]/90 border border-[#19C8E5]/40 text-[10px] font-mono text-[#19C8E5] font-bold">
-              Neural Network Topology
+            <div className="absolute inset-0 bg-gradient-to-t from-[#17132F] via-transparent to-transparent opacity-80" />
+            <div className="absolute bottom-4 left-4 px-3.5 py-1 rounded-full bg-[#17132F]/90 border border-[#4776E6]/50 text-[10px] font-mono text-[#E8EEFF] font-bold">
+              Neural Topology &amp; Calibration
             </div>
           </div>
 
           <div className="space-y-3">
             <h1 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-              Investigate Intelligence.<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A99AEF] via-[#19C8E5] to-[#72DCC1]">
-                Measure Reliability.
-              </span>
+              Explore the Science Behind Intelligence.
             </h1>
-            <p className="text-xs sm:text-sm text-[#F7F5FA]/80 leading-relaxed max-w-xl">
-              Explore datasets, model behaviour, evaluation experiments and uncertainty-aware medical AI research.
+            <p className="text-xs sm:text-sm text-[#E8EEFF]/80 leading-relaxed max-w-xl">
+              Investigate medical imaging datasets, model behaviour, reliability and uncertainty through your research workspace.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-            <div className="p-3.5 rounded-2xl bg-[#55418B]/30 border border-[#A99AEF]/20 space-y-1">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#A99AEF]">
+            <div className="p-3.5 rounded-2xl bg-[#2A1F4D]/60 border border-[#E879F9]/25 space-y-1">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#F0ABFC]">
                 <Database className="w-3.5 h-3.5" />
                 <span>01 · DATASETS</span>
               </div>
-              <p className="text-[11px] text-[#F7F5FA]/70">Cohort curation.</p>
+              <p className="text-[11px] text-[#E8EEFF]/70">Cohort curation.</p>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-[#55418B]/30 border border-[#19C8E5]/20 space-y-1">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#19C8E5]">
+            <div className="p-3.5 rounded-2xl bg-[#2A1F4D]/60 border border-[#4776E6]/25 space-y-1">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#4776E6]">
                 <Cpu className="w-3.5 h-3.5" />
                 <span>02 · MODELS</span>
               </div>
-              <p className="text-[11px] text-[#F7F5FA]/70">Architecture registry.</p>
+              <p className="text-[11px] text-[#E8EEFF]/70">Architecture registry.</p>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-[#55418B]/30 border border-[#72DCC1]/20 space-y-1">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#72DCC1]">
+            <div className="p-3.5 rounded-2xl bg-[#2A1F4D]/60 border border-[#E879F9]/25 space-y-1">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#F0ABFC]">
                 <FileSpreadsheet className="w-3.5 h-3.5" />
                 <span>03 · RELIABILITY</span>
               </div>
-              <p className="text-[11px] text-[#F7F5FA]/70">Calibration &amp; reports.</p>
+              <p className="text-[11px] text-[#E8EEFF]/70">ECE &amp; calibration logs.</p>
             </div>
           </div>
         </div>
 
-        <div className="relative z-10 pt-4 border-t border-[#A99AEF]/15 text-[11px] text-[#F7F5FA]/60">
-          Reproducible medical AI research workbench.
+        <div className="relative z-10 pt-4 border-t border-[#E879F9]/15 text-[11px] text-[#E8EEFF]/60">
+          Reproducible medical AI research laboratory.
         </div>
       </div>
 
       {/* RIGHT PANEL — RESEARCHER LOGIN FORM (48% Width) */}
-      <div className="lg:w-[48%] relative bg-[#11182B] flex flex-col justify-between p-6 sm:p-10 lg:p-12 overflow-y-auto">
+      <div className="lg:w-[48%] relative bg-[#17132F] flex flex-col justify-between p-6 sm:p-10 lg:p-12 overflow-y-auto">
         <div className="max-w-md mx-auto w-full space-y-6 my-auto">
           <div className="space-y-1.5">
             <h2 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-extrabold text-white">
-              Welcome, Researcher
+              Research Laboratory
             </h2>
-            <p className="text-xs sm:text-sm text-[#F7F5FA]/70">
-              Access your scientific research laboratory.
+            <p className="text-xs sm:text-sm text-[#E8EEFF]/70">
+              Sign in to access your AI research environment.
             </p>
           </div>
 
-          <div className="bg-[#1A1838] border border-[#A99AEF]/30 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 backdrop-blur-xl">
+          <div className="bg-[#2A1F4D]/90 border border-[#E879F9]/30 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 backdrop-blur-xl">
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               <div>
-                <label htmlFor="res-email" className="block text-xs font-semibold text-[#F7F5FA] mb-1.5">
+                <label htmlFor="res-email" className="block text-xs font-semibold text-[#E8EEFF] mb-1.5">
                   Email Address
                 </label>
                 <input
@@ -615,16 +611,16 @@ export function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="researcher@lab.org"
-                  className="w-full px-4 py-3 rounded-xl bg-[#11182B] border border-[#A99AEF]/20 text-xs sm:text-sm text-white placeholder:text-[#F7F5FA]/40 focus:border-[#A99AEF] focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-[#17132F] border border-[#E879F9]/25 text-xs sm:text-sm text-white placeholder:text-[#E8EEFF]/40 focus:border-[#F0ABFC] focus:outline-none transition-colors font-sans"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label htmlFor="res-password" className="block text-xs font-semibold text-[#F7F5FA]">
+                  <label htmlFor="res-password" className="block text-xs font-semibold text-[#E8EEFF]">
                     Password
                   </label>
-                  <Link to="/forgot-password" className="text-xs text-[#A99AEF] hover:underline">
+                  <Link to="/forgot-password" className="text-xs text-[#F0ABFC] hover:underline">
                     Forgot password?
                   </Link>
                 </div>
@@ -635,12 +631,12 @@ export function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter password"
-                    className="w-full pl-4 pr-11 py-3 rounded-xl bg-[#11182B] border border-[#A99AEF]/20 text-xs sm:text-sm text-white placeholder:text-[#F7F5FA]/40 focus:border-[#A99AEF] focus:outline-none transition-colors"
+                    className="w-full pl-4 pr-11 py-3 rounded-xl bg-[#17132F] border border-[#E879F9]/25 text-xs sm:text-sm text-white placeholder:text-[#E8EEFF]/40 focus:border-[#F0ABFC] focus:outline-none transition-colors font-sans"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-[#F7F5FA]/60 hover:text-white cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-[#E8EEFF]/60 hover:text-white cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -648,20 +644,20 @@ export function LoginPage() {
               </div>
 
               <div className="flex items-center justify-between gap-4 pt-1">
-                <label className="inline-flex items-center gap-2 text-xs text-[#F7F5FA]/70 cursor-pointer select-none">
+                <label className="inline-flex items-center gap-2 text-xs text-[#E8EEFF]/70 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 rounded border-[#A99AEF]/30 bg-[#11182B] accent-[#A99AEF] cursor-pointer"
+                    className="w-4 h-4 rounded border-[#E879F9]/30 bg-[#17132F] accent-[#E879F9] cursor-pointer"
                   />
                   <span>Remember me</span>
                 </label>
               </div>
 
               {formError && (
-                <div role="alert" className="bg-[#55418B]/40 border border-[#A99AEF] rounded-xl p-3.5 text-xs text-white flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-[#A99AEF] shrink-0 mt-0.5" />
+                <div role="alert" className="bg-[#2A1F4D] border border-[#E879F9] rounded-xl p-3.5 text-xs text-white flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-[#E879F9] shrink-0 mt-0.5" />
                   <span>{formError}</span>
                 </div>
               )}
@@ -669,7 +665,7 @@ export function LoginPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#A99AEF] via-[#19C8E5] to-[#72DCC1] text-[#11182B] text-xs font-bold shadow-lg disabled:opacity-60 transition-all inline-flex items-center justify-center gap-2 cursor-pointer mt-2"
+                className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#4776E6] via-[#E879F9] to-[#F0ABFC] text-[#17132F] text-xs font-bold shadow-lg disabled:opacity-60 transition-all inline-flex items-center justify-center gap-2 cursor-pointer mt-2"
               >
                 {isSubmitting ? (
                   <>
@@ -690,7 +686,7 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => setShowDemoModal(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-[#A99AEF] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-mono text-[#F0ABFC] hover:underline cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Exploring FractureGuard AI? Explore Demo Access</span>
@@ -702,9 +698,9 @@ export function LoginPage() {
       {/* Demo Credentials Explorer Modal */}
       {showDemoModal && (
         <div className="fixed inset-0 z-50 bg-[#100A08]/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#142635] border border-[#A99AEF]/40 rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-5 shadow-2xl relative">
+          <div className="bg-[#142635] border border-[#7DD3FC]/40 rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-5 shadow-2xl relative">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#A99AEF] uppercase">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#7DD3FC] uppercase">
                 <Sparkles className="w-4 h-4" />
                 <span>Demo Workspace Credentials</span>
               </div>
@@ -718,29 +714,29 @@ export function LoginPage() {
             </div>
 
             <div className="space-y-3">
-              <div className="p-4 rounded-2xl bg-[#0B1C28] border border-[#F5BD83]/30 flex items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-[#0B1C28] border border-[#7DD3FC]/30 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-bold text-[#F5BD83]">Medical Professional Demo</p>
+                  <p className="text-xs font-bold text-[#7DD3FC]">Medical Professional Demo</p>
                   <p className="text-[11px] font-mono text-[#71838C]">doctor.demo@fractureguard.ai</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleApplyDemoCredentials('doctor')}
-                  className="px-4 py-2 rounded-xl bg-[#F5BD83] text-[#100A08] text-xs font-bold shrink-0 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#7DD3FC] text-[#101820] text-xs font-bold shrink-0 cursor-pointer"
                 >
                   Doctor Demo
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#0B1C28] border border-[#A99AEF]/30 flex items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-[#0B1C28] border border-[#E879F9]/30 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-bold text-[#A99AEF]">Researcher Demo</p>
+                  <p className="text-xs font-bold text-[#F0ABFC]">Researcher Demo</p>
                   <p className="text-[11px] font-mono text-[#71838C]">researcher.demo@fractureguard.ai</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleApplyDemoCredentials('researcher')}
-                  className="px-4 py-2 rounded-xl bg-[#A99AEF] text-[#100A08] text-xs font-bold shrink-0 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#E879F9] text-[#17132F] text-xs font-bold shrink-0 cursor-pointer"
                 >
                   Researcher Demo
                 </button>
