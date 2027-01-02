@@ -1438,7 +1438,7 @@ export function ResearcherDashboardPage() {
           {(activeSection === 'model-intelligence' || activeSection === 'model-lab') && (
             <div className="space-y-8">
               {/* Header & Filter Bar */}
-              <div className="bg-[#743B32] border border-[#C8A56A]/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
+              <div className="bg-[#0B1724] bg-gradient-to-br from-[#0B1724] via-[#102638] to-[#10352F] border border-[#C8A56A]/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
                     <span className="text-xs font-mono font-bold text-[#E8C4A9] uppercase tracking-widest">
@@ -1602,7 +1602,7 @@ export function ResearcherDashboardPage() {
               </div>
 
               {/* Rebuilt Experiment Dispatch Form (Section 4 & 5 Requirement - Resolved HTTP 422) */}
-              <div className="bg-[#743B32] border border-[#C8A56A]/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
+              <div className="bg-[#0B1724] border border-[#C8A56A]/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
                 <div className="space-y-1">
                   <span className="text-xs font-mono font-bold text-[#E8C4A9] uppercase tracking-widest">
                     FastAPI Experiment Dispatch &amp; Execution Queue
@@ -1728,7 +1728,7 @@ export function ResearcherDashboardPage() {
               </div>
 
               {/* Experiment History Section (Section 6 Requirement) */}
-              <div className="bg-[#743B32] border border-[#C8A56A]/40 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
+              <div className="bg-[#0B1724] border border-[#C8A56A]/40 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
                 <div className="flex items-center justify-between border-b border-[#C8A56A]/20 pb-3">
                   <div>
                     <span className="text-xs font-mono font-bold text-[#E8C4A9] uppercase tracking-widest">
@@ -1758,7 +1758,7 @@ export function ResearcherDashboardPage() {
                     </thead>
                     <tbody className="divide-y divide-[#C8A56A]/10 font-mono text-[#E8C4A9]">
                       {data.experiments.map((exp) => (
-                        <tr key={exp.id} className="hover:bg-[#743B32]/30 transition-colors">
+                        <tr key={exp.id} className="hover:bg-[#102638]/50 transition-colors">
                           <td className="py-3 px-4 font-bold text-white">{exp.id}</td>
                           <td className="py-3 px-4 font-sans text-white font-semibold">{exp.name}</td>
                           <td className="py-3 px-4 text-[#C8A56A]">{exp.modelName}</td>
@@ -1786,7 +1786,7 @@ export function ResearcherDashboardPage() {
               </div>
 
               {/* Model Comparison Matrix (Section 7 Requirement) */}
-              <div className="bg-[#743B32] border border-[#C8A56A]/40 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
+              <div className="bg-[#0B1724] border border-[#C8A56A]/40 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
                 <div className="space-y-1">
                   <span className="text-xs font-mono font-bold text-[#E8C4A9] uppercase tracking-widest">
                     Side-by-Side Architectural Evaluation
