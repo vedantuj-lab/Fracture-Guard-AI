@@ -2,7 +2,6 @@ import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, CheckCircle2, Loader2, Mail } from 'lucide-react';
 import { authService, AuthServiceError } from '../../services/authService';
-import { BackendConfigBanner } from '../../components/auth/BackendConfigBanner';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -39,29 +38,27 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#071421]">
-      <div className="max-w-lg mx-auto space-y-6">
+    <section className="min-h-[calc(100vh-5rem)] flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8 bg-[#100A08] text-[#F4F5F3]">
+      <div className="max-w-lg mx-auto w-full space-y-6">
         <div className="space-y-2 text-center">
-          <p className="text-xs font-mono tracking-wider text-[#00C8E8]">
+          <p className="text-xs font-mono tracking-wider text-[#F5BD83] uppercase font-bold">
             Account Recovery
           </p>
-          <h1 className="text-3xl font-bold text-[#F4F7FA]">
-            Forgot Your Password?
+          <h1 className="text-3xl font-extrabold text-white">
+            Recover Your Account
           </h1>
-          <p className="text-sm text-[#9BAAB7]">
-            Enter your registered email address and our FastAPI service will send a time-limited reset link.
+          <p className="text-sm text-[#AAB8C0]">
+            Enter your registered email address and our FastAPI service will send password recovery instructions.
           </p>
         </div>
 
-        <BackendConfigBanner />
-
-        <div className="bg-[#102334] border border-[#F4F7FA]/12 rounded-xl p-6 sm:p-8 shadow-2xl">
+        <div className="bg-[#142635] border border-white/10 rounded-3xl p-7 sm:p-9 shadow-2xl backdrop-blur-xl">
           {!confirmationMessage ? (
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
               <div>
                 <label
                   htmlFor="forgot-email"
-                  className="block text-xs font-medium text-[#F4F7FA] mb-1.5"
+                  className="block text-xs font-semibold text-[#F4F5F3] mb-1.5"
                 >
                   Email Address
                 </label>
@@ -72,10 +69,10 @@ export function ForgotPasswordPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@institution.org"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#071421] border border-[#F4F7FA]/15 text-sm text-[#F4F7FA] placeholder:text-[#9BAAB7]/50 focus:border-[#00C8E8] focus:outline-none"
+                  className="w-full px-4 py-3 rounded-xl bg-[#0B1C28] border border-white/10 text-xs sm:text-sm text-white placeholder:text-[#71838C] focus:border-[#F5BD83] focus:outline-none transition-colors"
                 />
                 {fieldError && (
-                  <p className="mt-1.5 text-xs text-[#FF5C67]" role="alert">
+                  <p className="mt-1.5 text-xs text-[#F17886]" role="alert">
                     {fieldError}
                   </p>
                 )}
@@ -84,9 +81,9 @@ export function ForgotPasswordPage() {
               {formError && (
                 <div
                   role="alert"
-                  className="bg-[#FF5C67]/10 border border-[#FF5C67]/40 rounded-lg p-3.5 flex items-start gap-2.5 text-xs text-[#F4F7FA]"
+                  className="bg-[#F17886]/10 border border-[#F17886]/40 rounded-xl p-3.5 flex items-start gap-2.5 text-xs text-white"
                 >
-                  <AlertCircle className="w-4 h-4 text-[#FF5C67] shrink-0 mt-0.5" />
+                  <AlertCircle className="w-4 h-4 text-[#F17886] shrink-0 mt-0.5" />
                   <span>{formError}</span>
                 </div>
               )}
@@ -94,7 +91,7 @@ export function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-2.5 px-4 rounded-lg bg-[#00C8E8] hover:bg-[#19B9A5] disabled:opacity-60 disabled:cursor-not-allowed text-[#071421] text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 px-4 rounded-xl bg-[#F5BD83] hover:bg-[#F2A65A] text-[#100A08] text-xs font-bold shadow-lg disabled:opacity-60 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 {isSubmitting ? (
                   <>
@@ -104,42 +101,42 @@ export function ForgotPasswordPage() {
                 ) : (
                   <>
                     <Mail className="w-4 h-4" />
-                    <span>Send Reset Instructions</span>
+                    <span>Send Recovery Instructions</span>
                   </>
                 )}
               </button>
             </form>
           ) : (
             <div className="space-y-4">
-              <div className="w-11 h-11 rounded-lg bg-[#19B9A5]/15 border border-[#19B9A5]/35 flex items-center justify-center text-[#19B9A5]">
+              <div className="w-12 h-12 rounded-2xl bg-[#42D7B0]/20 border border-[#42D7B0]/40 flex items-center justify-center text-[#42D7B0]">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h2 className="text-xl font-semibold text-[#F4F7FA]">
+              <h2 className="text-xl font-bold text-white">
                 Check Your Inbox
               </h2>
-              <p className="text-sm text-[#9BAAB7] leading-relaxed">
+              <p className="text-xs text-[#AAB8C0] leading-relaxed">
                 {confirmationMessage}
               </p>
               <Link
                 to="/reset-password"
-                className="inline-block text-xs font-semibold text-[#00C8E8] hover:underline"
+                className="inline-block text-xs font-bold text-[#F5BD83] hover:underline"
               >
-                Have a reset token? Enter it here
+                Have a reset token? Enter it here →
               </Link>
             </div>
           )}
 
-          <div className="mt-6 pt-5 border-t border-[#F4F7FA]/10 flex items-center justify-between text-xs">
+          <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs">
             <Link
               to="/login"
-              className="inline-flex items-center gap-1.5 text-[#9BAAB7] hover:text-[#F4F7FA] transition-colors"
+              className="inline-flex items-center gap-1.5 text-[#AAB8C0] hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Sign In</span>
             </Link>
             <Link
               to="/reset-password"
-              className="text-[#00C8E8] hover:text-[#19B9A5] font-medium"
+              className="text-[#F5BD83] hover:underline font-semibold"
             >
               Reset with token
             </Link>

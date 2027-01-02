@@ -37,21 +37,21 @@ export function RegisterPage() {
 
   if (!isRegistrationEnabled) {
     return (
-      <section className="min-h-[calc(100vh-5rem)] flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8 bg-[#150a05] text-[#fbeee3]">
-        <div className="max-w-md mx-auto bg-[#221008] border border-[#fbeee3]/15 rounded-3xl p-8 space-y-4 text-center">
-          <p className="text-xs font-mono text-[#FF9B54] uppercase tracking-wider">
+      <section className="min-h-[calc(100vh-5rem)] flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8 bg-[#100A08] text-[#F4F5F3]">
+        <div className="max-w-md mx-auto bg-[#142635] border border-white/10 rounded-3xl p-8 space-y-4 text-center">
+          <p className="text-xs font-mono text-[#F5BD83] uppercase tracking-wider font-bold">
             Registration Restricted
           </p>
-          <h1 className="text-2xl font-bold text-[#fbeee3]">
+          <h1 className="text-2xl font-bold text-white">
             Public Registration Is Disabled
           </h1>
-          <p className="text-sm text-[#fbeee3]/70 leading-relaxed">
+          <p className="text-sm text-[#AAB8C0] leading-relaxed">
             Account provisioning is managed by your institutional administrator. Please sign in with an existing account or contact support.
           </p>
           <div className="pt-2 flex justify-center gap-3">
             <Link
               to="/login"
-              className="px-5 py-2.5 rounded-xl bg-[#f1b98a] text-[#150a05] text-sm font-bold shadow hover:brightness-110 transition-all"
+              className="px-5 py-2.5 rounded-xl bg-[#F5BD83] text-[#100A08] text-sm font-bold shadow hover:brightness-110 transition-all"
             >
               Back to Sign In
             </Link>
@@ -121,28 +121,28 @@ export function RegisterPage() {
   };
 
   return (
-    <section className="min-h-[calc(100vh-5rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#150a05] text-[#fbeee3]">
+    <section className="min-h-[calc(100vh-5rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#100A08] text-[#F4F5F3]">
       <div className="w-full max-w-lg space-y-6">
         <div className="space-y-2 text-center">
-          <p className="text-xs font-mono tracking-wider text-[#f1b98a] uppercase">
+          <p className="text-xs font-mono tracking-wider text-[#F5BD83] uppercase font-bold">
             Account Provisioning
           </p>
-          <h1 className="text-3xl font-bold text-[#fbeee3]">
-            Create a FractureGuard AI Account
+          <h1 className="text-3xl font-extrabold text-white">
+            Join FractureGuard AI
           </h1>
-          <p className="text-sm text-[#fbeee3]/70">
+          <p className="text-sm text-[#AAB8C0]">
             Register as a Medical Professional or Researcher. Administrator roles are provisioned strictly on the backend.
           </p>
         </div>
 
         {/* REGISTRATION FORM CARD */}
-        <div className="bg-[#221008] border border-[#fbeee3]/15 rounded-3xl p-7 sm:p-9 shadow-2xl space-y-6 backdrop-blur-xl">
-          <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+        <div className="bg-[#142635] border border-white/10 rounded-3xl p-7 sm:p-9 shadow-2xl space-y-6 backdrop-blur-xl">
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label
                   htmlFor="reg-fullname"
-                  className="block text-xs font-semibold text-[#fbeee3] mb-1.5"
+                  className="block text-xs font-semibold text-[#F4F5F3] mb-1.5"
                 >
                   Full Name
                 </label>
@@ -153,10 +153,10 @@ export function RegisterPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Dr. Elena Rostova"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#150a05] border border-[#fbeee3]/15 text-sm text-[#fbeee3] placeholder:text-[#fbeee3]/40 focus:border-[#00D5FF] focus:outline-none transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1C28] border border-white/10 text-xs text-white placeholder:text-[#71838C] focus:border-[#F5BD83] focus:outline-none transition-colors"
                 />
                 {fieldErrors.fullName && (
-                  <p className="mt-1 text-xs text-[#FF647C]" role="alert">
+                  <p className="mt-1 text-xs text-[#F17886]" role="alert">
                     {fieldErrors.fullName}
                   </p>
                 )}
@@ -165,7 +165,7 @@ export function RegisterPage() {
               <div>
                 <label
                   htmlFor="reg-role"
-                  className="block text-xs font-semibold text-[#fbeee3] mb-1.5"
+                  className="block text-xs font-semibold text-[#F4F5F3] mb-1.5"
                 >
                   Account Role
                 </label>
@@ -175,7 +175,7 @@ export function RegisterPage() {
                   onChange={(e) =>
                     setRole(e.target.value as Exclude<UserRole, 'ADMIN'>)
                   }
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#150a05] border border-[#fbeee3]/15 text-sm text-[#fbeee3] focus:border-[#00D5FF] focus:outline-none transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1C28] border border-white/10 text-xs text-white focus:border-[#F5BD83] focus:outline-none transition-colors"
                 >
                   <option value="MEDICAL_PROFESSIONAL">
                     Medical Professional
@@ -188,7 +188,7 @@ export function RegisterPage() {
             <div>
               <label
                 htmlFor="reg-email"
-                className="block text-xs font-semibold text-[#fbeee3] mb-1.5"
+                className="block text-xs font-semibold text-[#F4F5F3] mb-1.5"
               >
                 Institutional Email Address
               </label>
@@ -199,10 +199,10 @@ export function RegisterPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="elena.rostova@hospital.org"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#150a05] border border-[#fbeee3]/15 text-sm text-[#fbeee3] placeholder:text-[#fbeee3]/40 focus:border-[#00D5FF] focus:outline-none transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1C28] border border-white/10 text-xs text-white placeholder:text-[#71838C] focus:border-[#F5BD83] focus:outline-none transition-colors"
               />
               {fieldErrors.email && (
-                <p className="mt-1 text-xs text-[#FF647C]" role="alert">
+                <p className="mt-1 text-xs text-[#F17886]" role="alert">
                   {fieldErrors.email}
                 </p>
               )}
@@ -211,7 +211,7 @@ export function RegisterPage() {
             <div>
               <label
                 htmlFor="reg-institution"
-                className="block text-xs font-semibold text-[#fbeee3] mb-1.5"
+                className="block text-xs font-semibold text-[#F4F5F3] mb-1.5"
               >
                 Hospital / Research Institution
               </label>
@@ -221,10 +221,10 @@ export function RegisterPage() {
                 value={institution}
                 onChange={(e) => setInstitution(e.target.value)}
                 placeholder="St. Jude Orthopedic Center"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#150a05] border border-[#fbeee3]/15 text-sm text-[#fbeee3] placeholder:text-[#fbeee3]/40 focus:border-[#00D5FF] focus:outline-none transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1C28] border border-white/10 text-xs text-white placeholder:text-[#71838C] focus:border-[#F5BD83] focus:outline-none transition-colors"
               />
               {fieldErrors.institution && (
-                <p className="mt-1 text-xs text-[#FF647C]" role="alert">
+                <p className="mt-1 text-xs text-[#F17886]" role="alert">
                   {fieldErrors.institution}
                 </p>
               )}
@@ -234,7 +234,7 @@ export function RegisterPage() {
               <div>
                 <label
                   htmlFor="reg-password"
-                  className="block text-xs font-semibold text-[#fbeee3] mb-1.5"
+                  className="block text-xs font-semibold text-[#F4F5F3] mb-1.5"
                 >
                   Password
                 </label>
@@ -245,12 +245,12 @@ export function RegisterPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Create a password"
-                    className="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-[#150a05] border border-[#fbeee3]/15 text-sm text-[#fbeee3] placeholder:text-[#fbeee3]/40 focus:border-[#00D5FF] focus:outline-none transition-colors"
+                    className="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-[#0B1C28] border border-white/10 text-xs text-white placeholder:text-[#71838C] focus:border-[#F5BD83] focus:outline-none transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#fbeee3]/60 hover:text-[#fbeee3] cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#71838C] hover:text-white cursor-pointer"
                   >
                     {showPassword ? (
                       <EyeOff className="w-4 h-4" />
@@ -260,7 +260,7 @@ export function RegisterPage() {
                   </button>
                 </div>
                 {fieldErrors.password && (
-                  <p className="mt-1 text-xs text-[#FF647C]" role="alert">
+                  <p className="mt-1 text-xs text-[#F17886]" role="alert">
                     {fieldErrors.password}
                   </p>
                 )}
@@ -269,7 +269,7 @@ export function RegisterPage() {
               <div>
                 <label
                   htmlFor="reg-confirmpassword"
-                  className="block text-xs font-semibold text-[#fbeee3] mb-1.5"
+                  className="block text-xs font-semibold text-[#F4F5F3] mb-1.5"
                 >
                   Confirm Password
                 </label>
@@ -280,12 +280,12 @@ export function RegisterPage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat password"
-                    className="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-[#150a05] border border-[#fbeee3]/15 text-sm text-[#fbeee3] placeholder:text-[#fbeee3]/40 focus:border-[#00D5FF] focus:outline-none transition-colors"
+                    className="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-[#0B1C28] border border-white/10 text-xs text-white placeholder:text-[#71838C] focus:border-[#F5BD83] focus:outline-none transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword((prev) => !prev)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#fbeee3]/60 hover:text-[#fbeee3] cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#71838C] hover:text-white cursor-pointer"
                   >
                     {showConfirmPassword ? (
                       <EyeOff className="w-4 h-4" />
@@ -295,55 +295,52 @@ export function RegisterPage() {
                   </button>
                 </div>
                 {fieldErrors.confirmPassword && (
-                  <p className="mt-1 text-xs text-[#FF647C]" role="alert">
+                  <p className="mt-1 text-xs text-[#F17886]" role="alert">
                     {fieldErrors.confirmPassword}
                   </p>
                 )}
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#150a05] border border-[#fbeee3]/10 space-y-1.5 text-xs text-[#fbeee3]/70 font-mono">
-              <p className="text-[11px] font-bold text-[#f1b98a] uppercase">
-                Password Requirements
-              </p>
-              <div className="flex flex-wrap gap-x-4 gap-y-1">
-                <span className={passwordRules.length ? 'text-[#38D996]' : 'text-[#fbeee3]/50'}>
-                  ✓ 8+ characters
+            {/* Password Strength Checklist */}
+            <div className="p-3 rounded-xl bg-[#0B1C28] border border-white/10 space-y-1.5 text-[11px]">
+              <span className="font-mono text-[#F5BD83] font-bold">Password Strength Requirements:</span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-[#AAB8C0]">
+                <span className={passwordRules.length ? 'text-[#42D7B0]' : ''}>
+                  ✓ 8+ Characters
                 </span>
-                <span className={passwordRules.upperLower ? 'text-[#38D996]' : 'text-[#fbeee3]/50'}>
-                  ✓ Upper &amp; lowercase
+                <span className={passwordRules.upperLower ? 'text-[#42D7B0]' : ''}>
+                  ✓ Upper &amp; Lowercase
                 </span>
-                <span className={passwordRules.number ? 'text-[#38D996]' : 'text-[#fbeee3]/50'}>
-                  ✓ At least 1 number
+                <span className={passwordRules.number ? 'text-[#42D7B0]' : ''}>
+                  ✓ Contains Digit
                 </span>
               </div>
             </div>
 
-            <div>
-              <label className="flex items-start gap-2.5 text-xs text-[#fbeee3]/80 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={acceptDisclaimer}
-                  onChange={(e) => setAcceptDisclaimer(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 rounded border-[#fbeee3]/25 bg-[#150a05] accent-[#f1b98a] cursor-pointer shrink-0"
-                />
-                <span className="leading-relaxed">
-                  I acknowledge that FractureGuard AI is a research and clinical decision-support prototype and agree to the terms of use.
-                </span>
-              </label>
-              {fieldErrors.acceptDisclaimer && (
-                <p className="mt-1 text-xs text-[#FF647C]" role="alert">
-                  {fieldErrors.acceptDisclaimer}
-                </p>
-              )}
-            </div>
+            <label className="flex items-start gap-2.5 text-xs text-[#AAB8C0] cursor-pointer pt-1">
+              <input
+                type="checkbox"
+                checked={acceptDisclaimer}
+                onChange={(e) => setAcceptDisclaimer(e.target.checked)}
+                className="w-4 h-4 mt-0.5 rounded border-white/20 bg-[#0B1C28] accent-[#F5BD83]"
+              />
+              <span>
+                I understand FractureGuard AI is a clinical decision-support &amp; research evaluation prototype.
+              </span>
+            </label>
+            {fieldErrors.acceptDisclaimer && (
+              <p className="text-xs text-[#F17886]" role="alert">
+                {fieldErrors.acceptDisclaimer}
+              </p>
+            )}
 
             {formError && (
               <div
                 role="alert"
-                className="bg-[#FF647C]/10 border border-[#FF647C]/40 rounded-xl p-3.5 flex items-start gap-2.5 text-xs text-[#fbeee3]"
+                className="bg-[#F17886]/10 border border-[#F17886]/40 rounded-xl p-3.5 flex items-start gap-2.5 text-xs text-white"
               >
-                <AlertCircle className="w-4 h-4 text-[#FF647C] shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-[#F17886] shrink-0 mt-0.5" />
                 <span>{formError}</span>
               </div>
             )}
@@ -351,27 +348,27 @@ export function RegisterPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#F4C56A] to-[#FFF0D9] text-[#1d110a] text-sm font-bold shadow-lg hover:brightness-105 disabled:opacity-60 disabled:cursor-not-allowed transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 px-4 rounded-xl bg-[#F5BD83] hover:bg-[#F2A65A] text-[#100A08] text-xs font-bold shadow-lg disabled:opacity-60 transition-all inline-flex items-center justify-center gap-2 cursor-pointer mt-2"
             >
               {isSubmitting ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Creating Account...</span>
+                  <span>Registering Account...</span>
                 </>
               ) : (
                 <>
                   <UserPlus className="w-4 h-4" />
-                  <span>Register Account</span>
+                  <span>Create Account</span>
                 </>
               )}
             </button>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-[#fbeee3]/10 flex items-center justify-between gap-4 text-xs text-[#fbeee3]/70">
-            <span>Already have an account?</span>
+          <div className="mt-4 pt-4 border-t border-white/10 flex items-center justify-between gap-4 text-xs text-[#AAB8C0]">
+            <span>Already registered?</span>
             <Link
               to="/login"
-              className="inline-flex items-center gap-1 text-[#f1b98a] hover:text-[#fbeee3] font-semibold whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-[#F5BD83] hover:underline font-semibold"
             >
               <span>Sign In</span>
               <ArrowRight className="w-3.5 h-3.5" />
