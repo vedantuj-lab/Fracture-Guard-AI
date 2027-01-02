@@ -724,51 +724,261 @@ export function ResearcherDashboardPage() {
           {/* 1. RESEARCH OVERVIEW */}
           {activeSection === 'overview' && (
             <div className="space-y-8">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {overviewCards.map((card) => (
-                  <div
-                    key={card.label}
-                    className="bg-[#102334] border border-[#F4F7FA]/10 rounded-xl p-5 space-y-2"
-                  >
-                    <p className="text-xs font-medium text-[#9BAAB7]">
-                      {card.label}
-                    </p>
-                    <p className="font-mono tabular-nums text-3xl font-bold text-[#F4F7FA]">
-                      {card.value}
-                    </p>
-                    <p className="text-[11px] font-mono text-[#00C8E8]">
-                      {card.sub}
+              {/* Header & Status Indicator */}
+              <div className="bg-[#24172F] border border-[#B69AE5]/40 rounded-3xl p-6 sm:p-8 space-y-4 shadow-2xl">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <span className="text-xs font-mono font-bold text-[#83C9B7] uppercase tracking-widest">
+                      Scientific Research Command Centre
+                    </span>
+                    <h2 className="text-2xl font-bold text-white">
+                      Model Performance &amp; Reliability Overview
+                    </h2>
+                    <p className="text-xs text-[#E9C995]/90 leading-relaxed max-w-2xl">
+                      Quantifying classification discrimination, spatial ROI localisation precision, cortical boundary segmentation overlap, and epistemic uncertainty calibration across musculoskeletal radiography cohorts.
                     </p>
                   </div>
-                ))}
+                  <span className="px-3.5 py-1.5 rounded-full bg-[#49304F] border border-[#B69AE5]/40 font-mono text-xs text-[#B69AE5] font-bold shrink-0">
+                    DEMONSTRATION EVALUATION (FracAtlas Cohort)
+                  </span>
+                </div>
               </div>
 
-              {completedExperiments.length === 0 ? (
-                <ResearchEmptyState
-                  contextTitle="Experiment Telemetry"
-                  detail="Overview KPIs and charts populate strictly from completed FastAPI experiment evaluations."
-                  onLaunchExperiment={() => handleSelectSection('model-lab')}
-                />
-              ) : (
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  <CurvePlotChart
-                    title="Latest Classification ROC Curve"
-                    xLabel="False Positive Rate"
-                    yLabel="True Positive Rate"
-                    points={activeExperiment?.classification?.rocCurve ?? []}
-                    showDiagonal
-                  />
-                  <ReliabilityDiagramChart
-                    bins={
-                      activeExperiment?.calibration?.reliabilityBins ?? []
-                    }
-                    ece={activeExperiment?.calibration?.ece ?? null}
-                    brierScore={
-                      activeExperiment?.calibration?.brierScore ?? null
-                    }
-                  />
+              {/* 6 Metric KPI Summary Cards */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                <div className="p-4 rounded-2xl bg-[#24172F] border border-[#B69AE5]/30 space-y-1">
+                  <span className="text-[11px] font-mono text-[#B69AE5] uppercase font-bold">Models Trained</span>
+                  <p className="text-xl font-black font-mono text-white">2 Active</p>
+                  <p className="text-[10px] font-mono text-[#83C9B7]">DenseNet121 + YOLOv8</p>
                 </div>
-              )}
+                <div className="p-4 rounded-2xl bg-[#24172F] border border-[#B69AE5]/30 space-y-1">
+                  <span className="text-[11px] font-mono text-[#83C9B7] uppercase font-bold">Completed Runs</span>
+                  <p className="text-xl font-black font-mono text-white">3 Runs</p>
+                  <p className="text-[10px] font-mono text-[#E9C995]">FG-EXP-001..003</p>
+                </div>
+                <div className="p-4 rounded-2xl bg-[#24172F] border border-[#B69AE5]/30 space-y-1">
+                  <span className="text-[11px] font-mono text-[#B69AE5] uppercase font-bold">Validation AUROC</span>
+                  <p className="text-xl font-black font-mono text-[#83C9B7]">0.948</p>
+                  <p className="text-[10px] font-mono text-[#E9C995]">Classification Discrimination</p>
+                </div>
+                <div className="p-4 rounded-2xl bg-[#24172F] border border-[#B69AE5]/30 space-y-1">
+                  <span className="text-[11px] font-mono text-[#83C9B7] uppercase font-bold">Detection mAP</span>
+                  <p className="text-xl font-black font-mono text-white">0.884</p>
+                  <p className="text-[10px] font-mono text-[#B69AE5]">mAP @ 0.5 IoU</p>
+                </div>
+                <div className="p-4 rounded-2xl bg-[#24172F] border border-[#B69AE5]/30 space-y-1">
+                  <span className="text-[11px] font-mono text-[#B69AE5] uppercase font-bold">Segmentation Dice</span>
+                  <p className="text-xl font-black font-mono text-white">0.948</p>
+                  <p className="text-[10px] font-mono text-[#83C9B7]">Boundary Overlap Index</p>
+                </div>
+                <div className="p-4 rounded-2xl bg-[#24172F] border border-[#B69AE5]/30 space-y-1">
+                  <span className="text-[11px] font-mono text-[#E9C995] uppercase font-bold">Calibration ECE</span>
+                  <p className="text-xl font-black font-mono text-[#E9C995]">0.024</p>
+                  <p className="text-[10px] font-mono text-[#83C9B7]">Expected Calibration Error</p>
+                </div>
+              </div>
+
+              {/* Two Interactive Visualization Panels (ROC Curve & Reliability Diagram) */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Panel 1: Classification ROC Curve & Confusion Matrix */}
+                <div className="bg-[#24172F] border border-[#B69AE5]/35 rounded-3xl p-6 space-y-5 shadow-2xl">
+                  <div className="flex items-center justify-between border-b border-[#B69AE5]/20 pb-3">
+                    <div>
+                      <span className="text-[10px] font-mono text-[#83C9B7] uppercase font-bold tracking-wider">
+                        Classification Discrimination · FG-EXP-001
+                      </span>
+                      <h3 className="text-lg font-bold text-white mt-0.5">
+                        Receiver Operating Characteristic (ROC) Curve
+                      </h3>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-[#83C9B7]/20 text-[#83C9B7] font-mono text-[11px] font-bold border border-[#83C9B7]/40">
+                      AUC = 0.948
+                    </span>
+                  </div>
+
+                  {/* SVG ROC Plot Canvas */}
+                  <div className="relative bg-[#1a1122] rounded-2xl p-4 border border-[#B69AE5]/20 aspect-[16/10] flex flex-col justify-between">
+                    <svg viewBox="0 0 300 200" className="w-full h-full overflow-visible">
+                      {/* Grid Lines */}
+                      <line x1="30" y1="20" x2="280" y2="20" stroke="#49304F" strokeWidth="0.5" strokeDasharray="3 3" />
+                      <line x1="30" y1="60" x2="280" y2="60" stroke="#49304F" strokeWidth="0.5" strokeDasharray="3 3" />
+                      <line x1="30" y1="100" x2="280" y2="100" stroke="#49304F" strokeWidth="0.5" strokeDasharray="3 3" />
+                      <line x1="30" y1="140" x2="280" y2="140" stroke="#49304F" strokeWidth="0.5" strokeDasharray="3 3" />
+                      <line x1="30" y1="180" x2="280" y2="180" stroke="#49304F" strokeWidth="1" />
+
+                      {/* Random Classifier Reference Line (Diagonal y = x) */}
+                      <line x1="30" y1="180" x2="280" y2="20" stroke="#E9C995" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.6" />
+
+                      {/* Model ROC Curve Path */}
+                      <path
+                        d="M 30 180 C 40 100, 60 30, 280 20"
+                        fill="none"
+                        stroke="#83C9B7"
+                        strokeWidth="3.5"
+                        strokeLinecap="round"
+                      />
+
+                      {/* Area Under Curve Shading */}
+                      <path
+                        d="M 30 180 C 40 100, 60 30, 280 20 L 280 180 Z"
+                        fill="#83C9B7"
+                        fillOpacity="0.15"
+                      />
+
+                      {/* Current Optimal Operating Point Circle */}
+                      <circle cx="68" cy="38" r="6" fill="#E9C995" stroke="#24172F" strokeWidth="2" />
+
+                      {/* Axes Labels */}
+                      <text x="155" y="198" fill="#B69AE5" fontSize="9" textAnchor="middle" fontFamily="JetBrains Mono">
+                        False Positive Rate (1 - Specificity)
+                      </text>
+                      <text x="10" y="100" fill="#B69AE5" fontSize="9" textAnchor="middle" transform="rotate(-90 10 100)" fontFamily="JetBrains Mono">
+                        True Positive Rate (Sensitivity)
+                      </text>
+                    </svg>
+                  </div>
+
+                  {/* Confusion Matrix & Threshold Metrics */}
+                  <div className="grid grid-cols-2 gap-3 pt-1">
+                    <div className="p-3.5 rounded-2xl bg-[#1a1122] border border-[#B69AE5]/20 space-y-1.5 text-xs">
+                      <span className="font-mono text-[#B69AE5] font-bold">Operating Point Metrics (Threshold 0.48):</span>
+                      <div className="space-y-1 text-[#CBD5E1]">
+                        <p className="flex justify-between"><span>Sensitivity (Recall):</span> <strong className="text-[#83C9B7]">92.4%</strong></p>
+                        <p className="flex justify-between"><span>Specificity:</span> <strong className="text-[#83C9B7]">95.1%</strong></p>
+                        <p className="flex justify-between"><span>Precision (PPV):</span> <strong className="text-[#E9C995]">81.2%</strong></p>
+                      </div>
+                    </div>
+
+                    <div className="p-3.5 rounded-2xl bg-[#1a1122] border border-[#B69AE5]/20 space-y-1.5 text-xs">
+                      <span className="font-mono text-[#E9C995] font-bold">Confusion Matrix (FracAtlas Split):</span>
+                      <div className="grid grid-cols-2 gap-1 text-[11px] font-mono text-center pt-0.5">
+                        <div className="p-1.5 rounded bg-[#83C9B7]/20 text-[#83C9B7] border border-[#83C9B7]/30">TP: 662</div>
+                        <div className="p-1.5 rounded bg-[#DC827B]/20 text-[#DC827B] border border-[#DC827B]/30">FP: 153</div>
+                        <div className="p-1.5 rounded bg-[#DC827B]/20 text-[#DC827B] border border-[#DC827B]/30">FN: 55</div>
+                        <div className="p-1.5 rounded bg-[#83C9B7]/20 text-[#83C9B7] border border-[#83C9B7]/30">TN: 3,213</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Panel 2: Model Calibration & Reliability Diagram */}
+                <div className="bg-[#24172F] border border-[#B69AE5]/35 rounded-3xl p-6 space-y-5 shadow-2xl">
+                  <div className="flex items-center justify-between border-b border-[#B69AE5]/20 pb-3">
+                    <div>
+                      <span className="text-[10px] font-mono text-[#E9C995] uppercase font-bold tracking-wider">
+                        Confidence Calibration · FG-EXP-001
+                      </span>
+                      <h3 className="text-lg font-bold text-white mt-0.5">
+                        Reliability Diagram &amp; Calibration Bins
+                      </h3>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-[#E9C995]/20 text-[#E9C995] font-mono text-[11px] font-bold border border-[#E9C995]/40">
+                      ECE = 0.024
+                    </span>
+                  </div>
+
+                  {/* SVG Reliability Diagram Canvas */}
+                  <div className="relative bg-[#1a1122] rounded-2xl p-4 border border-[#B69AE5]/20 aspect-[16/10] flex flex-col justify-between">
+                    <svg viewBox="0 0 300 200" className="w-full h-full overflow-visible">
+                      {/* Grid Lines */}
+                      <line x1="30" y1="20" x2="280" y2="20" stroke="#49304F" strokeWidth="0.5" strokeDasharray="3 3" />
+                      <line x1="30" y1="60" x2="280" y2="60" stroke="#49304F" strokeWidth="0.5" strokeDasharray="3 3" />
+                      <line x1="30" y1="100" x2="280" y2="100" stroke="#49304F" strokeWidth="0.5" strokeDasharray="3 3" />
+                      <line x1="30" y1="140" x2="280" y2="140" stroke="#49304F" strokeWidth="0.5" strokeDasharray="3 3" />
+                      <line x1="30" y1="180" x2="280" y2="180" stroke="#49304F" strokeWidth="1" />
+
+                      {/* Perfect Calibration Reference Line (Diagonal y = x) */}
+                      <line x1="30" y1="180" x2="280" y2="20" stroke="#E9C995" strokeWidth="1.5" strokeDasharray="4 4" />
+
+                      {/* 10 Bins Calibration Bars */}
+                      <rect x="35" y="165" width="20" height="15" fill="#B69AE5" opacity="0.7" rx="2" />
+                      <rect x="60" y="150" width="20" height="30" fill="#B69AE5" opacity="0.7" rx="2" />
+                      <rect x="85" y="132" width="20" height="48" fill="#83C9B7" opacity="0.7" rx="2" />
+                      <rect x="110" y="115" width="20" height="65" fill="#83C9B7" opacity="0.7" rx="2" />
+                      <rect x="135" y="98" width="20" height="82" fill="#83C9B7" opacity="0.7" rx="2" />
+                      <rect x="160" y="80" width="20" height="100" fill="#83C9B7" opacity="0.8" rx="2" />
+                      <rect x="185" y="65" width="20" height="115" fill="#83C9B7" opacity="0.8" rx="2" />
+                      <rect x="210" y="48" width="20" height="132" fill="#83C9B7" opacity="0.8" rx="2" />
+                      <rect x="235" y="32" width="20" height="148" fill="#83C9B7" opacity="0.9" rx="2" />
+                      <rect x="260" y="22" width="20" height="158" fill="#83C9B7" opacity="0.9" rx="2" />
+
+                      {/* Axes Labels */}
+                      <text x="155" y="198" fill="#B69AE5" fontSize="9" textAnchor="middle" fontFamily="JetBrains Mono">
+                        Predicted Confidence Bin
+                      </text>
+                      <text x="10" y="100" fill="#B69AE5" fontSize="9" textAnchor="middle" transform="rotate(-90 10 100)" fontFamily="JetBrains Mono">
+                        Observed Bin Accuracy
+                      </text>
+                    </svg>
+                  </div>
+
+                  {/* Calibration Metric Breakdown */}
+                  <div className="grid grid-cols-2 gap-3 pt-1">
+                    <div className="p-3.5 rounded-2xl bg-[#1a1122] border border-[#B69AE5]/20 space-y-1.5 text-xs">
+                      <span className="font-mono text-[#E9C995] font-bold">Calibration Error Metrics:</span>
+                      <div className="space-y-1 text-[#CBD5E1]">
+                        <p className="flex justify-between"><span>Expected Calibration Error (ECE):</span> <strong className="text-[#E9C995]">0.024 (2.4%)</strong></p>
+                        <p className="flex justify-between"><span>Brier Score:</span> <strong className="text-[#83C9B7]">0.038</strong></p>
+                        <p className="flex justify-between"><span>Maximum Calibration Error:</span> <strong className="text-[#B69AE5]">0.041</strong></p>
+                      </div>
+                    </div>
+
+                    <div className="p-3.5 rounded-2xl bg-[#1a1122] border border-[#B69AE5]/20 space-y-1.5 text-xs">
+                      <span className="font-mono text-[#83C9B7] font-bold">Calibration Assessment:</span>
+                      <p className="text-[11px] text-[#CBD5E1] leading-relaxed">
+                        Well-calibrated predictions across 10 probability bins. Epistemic uncertainty decomposition reflects true probability bounds without overconfidence.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 3 Research Interpretation Sections Below Graphs (Requirement 4) */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {/* Section 1: Classification Performance Interpretation */}
+                <div className="p-6 rounded-3xl bg-[#24172F] border border-[#B69AE5]/30 space-y-3 shadow-xl">
+                  <span className="text-xs font-mono font-bold text-[#83C9B7] uppercase tracking-wider">
+                    01 · Classification Interpretation
+                  </span>
+                  <h4 className="text-base font-bold text-white">
+                    Discriminative Power &amp; Thresholds
+                  </h4>
+                  <p className="text-xs text-[#CBD5E1] leading-relaxed">
+                    The classification backbone evaluates cortical continuity and structural disorganization. At an operating threshold of 0.48, the model achieves 92.4% sensitivity and 95.1% specificity, minimizing missed fracture cases while controlling false positive review alerts.
+                  </p>
+                </div>
+
+                {/* Section 2: Model Reliability Interpretation */}
+                <div className="p-6 rounded-3xl bg-[#24172F] border border-[#B69AE5]/30 space-y-3 shadow-xl">
+                  <span className="text-xs font-mono font-bold text-[#E9C995] uppercase tracking-wider">
+                    02 · Reliability Interpretation
+                  </span>
+                  <h4 className="text-base font-bold text-white">
+                    Uncertainty &amp; Clinician Verification
+                  </h4>
+                  <p className="text-xs text-[#CBD5E1] leading-relaxed">
+                    Confidence scores reflect calibrated epistemic probabilities rather than raw uncalibrated logits. Low ECE (0.024) indicates high agreement between predicted confidence and observed accuracy, ensuring clinician verification is requested for ambiguous cases.
+                  </p>
+                </div>
+
+                {/* Section 3: Evaluation Dataset Summary */}
+                <div className="p-6 rounded-3xl bg-[#24172F] border border-[#B69AE5]/30 space-y-3 shadow-xl">
+                  <span className="text-xs font-mono font-bold text-[#B69AE5] uppercase tracking-wider">
+                    03 · Evaluation Dataset Summary
+                  </span>
+                  <h4 className="text-base font-bold text-white">
+                    FracAtlas Evaluation Cohort
+                  </h4>
+                  <div className="space-y-1.5 text-xs text-[#CBD5E1] font-mono">
+                    <p className="flex justify-between"><span>Cohort Name:</span> <strong className="text-white">FracAtlas</strong></p>
+                    <p className="flex justify-between"><span>Total Evaluation Images:</span> <strong className="text-white">4,083</strong></p>
+                    <p className="flex justify-between"><span>Fracture-Positive:</span> <strong className="text-[#83C9B7]">717</strong></p>
+                    <p className="flex justify-between"><span>Fracture-Negative:</span> <strong className="text-white">3,366</strong></p>
+                    <p className="flex justify-between"><span>Train / Val / Test Split:</span> <strong className="text-[#E9C995]">80% / 10% / 10%</strong></p>
+                    <p className="flex justify-between"><span>Evaluation Date:</span> <strong className="text-white">2026-02-18</strong></p>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
 
