@@ -8,7 +8,7 @@ import {
 } from '../types/researcher';
 import { isBackendConfigured } from './authService';
 import { authorizedApiFetch } from './apiClient';
-import { modelService } from './modelService';
+import { modelService, ModelDetailRecord } from './modelService';
 
 export const DEFAULT_DATASETS: DatasetEntry[] = [
   {
@@ -364,32 +364,23 @@ export const researcherService = {
   },
 
   async getDashboardData(): Promise<ResearcherDashboardData> {
-    if (!isBackendConfigured) {
-      return {
-        summary: EMPTY_RESEARCHER_SUMMARY,
-        datasets: DEFAULT_DATASETS,
-        models: DEFAULT_MODEL_CATALOG,
-        experiments: [],
-        crossDatasetResults: [],
-        failureCases: [],
-        lastSyncedAt: null,
-      };
-    }
-
-    const [raw, backendModels] = await Promise.all([
-      authorizedApiFetch<Record<string, unknown>>(
-        '/api/research/overview',
-        {},
-        { forbiddenMessage: 'Researcher role access required for research overview.' }
-      ).catch(() =>
+    let raw: Record<string, unknown> = {};
+    let backendModels: ModelDetailRecord[] = [];
+    try {
+      const [rawRes, modelsRes] = await Promise.all([
         authorizedApiFetch<Record<string, unknown>>(
-          '/api/research/metrics',
+          '/api/research/overview',
           {},
-          { forbiddenMessage: 'Researcher role access required for research metrics.' }
-        )
-      ),
-      modelService.listModels().catch(() => []),
-    ]);
+          { forbiddenMessage: 'Researcher role access required for research overview.' }
+        ).catch(() => ({})),
+        modelService.listModels().catch(() => []),
+      ]);
+      raw = rawRes || {};
+      backendModels = (modelsRes as ModelDetailRecord[]) || [];
+    } catch {
+      raw = {};
+      backendModels = [];
+    }
 
     const rawSummary = (raw.summary ?? raw.metrics ?? raw) as Record<
       string,
