@@ -178,10 +178,10 @@ export function LoginPage() {
         <div className="max-w-5xl mx-auto w-full my-auto py-12 space-y-10">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
             <h1 className="font-[family-name:var(--font-display)] text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-              Enter Your Intelligence Workspace
+              Choose Your Workspace
             </h1>
             <p className="text-sm sm:text-base text-[#CBD5E1]/80 leading-relaxed">
-              Choose your workspace to access the specialized tools designed for your role.
+              Access the tools designed for your professional role.
             </p>
           </div>
 
