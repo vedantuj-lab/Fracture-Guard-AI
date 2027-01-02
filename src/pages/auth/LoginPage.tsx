@@ -71,6 +71,9 @@ export function LoginPage() {
   const [rememberMe, setRememberMe] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showDemoModal, setShowDemoModal] = useState(false);
+  const [showDoctorDemoPass, setShowDoctorDemoPass] = useState(false);
+  const [showResearchDemoPass, setShowResearchDemoPass] = useState(false);
+  const [demoLoadedMsg, setDemoLoadedMsg] = useState('');
 
   const [fieldErrors, setFieldErrors] = useState<{
     email?: string;
@@ -140,6 +143,7 @@ export function LoginPage() {
     setFieldErrors({});
     setFormError('');
     setShowDemoModal(false);
+    setDemoLoadedMsg(`Loaded demo credentials for ${creds.label} (${creds.email}).`);
     setAuthStep(type === 'doctor' ? 'DOCTOR_LOGIN' : 'RESEARCHER_LOGIN');
   };
 
@@ -148,7 +152,7 @@ export function LoginPage() {
   // =========================================================================
   if (authStep === 'ENTRY') {
     return (
-      <div className="min-h-screen bg-[#101820] text-[#CBD5E1] flex flex-col justify-between p-6 sm:p-12 font-sans selection:bg-[#7DD3FC]/30">
+      <div className="min-h-screen bg-[#100A08] text-[#CBD5E1] flex flex-col justify-between p-6 sm:p-12 font-sans selection:bg-[#7DD3FC]/30">
         {/* Top Header */}
         <div className="max-w-7xl mx-auto w-full flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3 group">
@@ -371,6 +375,12 @@ export function LoginPage() {
                 Securely access your medical professional account.
               </p>
             </div>
+
+            {demoLoadedMsg && (
+              <div className="p-3 rounded-2xl bg-[#34D399]/15 border border-[#34D399]/40 text-xs font-bold text-[#34D399]">
+                ✓ {demoLoadedMsg}
+              </div>
+            )}
 
             {/* Authentication Form Card */}
             <div className="bg-[#101820]/90 border border-[#34D399]/30 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 backdrop-blur-xl">
@@ -599,6 +609,12 @@ export function LoginPage() {
             </p>
           </div>
 
+          {demoLoadedMsg && (
+            <div className="p-3 rounded-2xl bg-[#E879F9]/20 border border-[#E879F9]/40 text-xs font-bold text-[#F0ABFC]">
+              ✓ {demoLoadedMsg}
+            </div>
+          )}
+
           <div className="bg-[#2A1F4D]/90 border border-[#E879F9]/30 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 backdrop-blur-xl">
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               <div>
@@ -713,32 +729,60 @@ export function LoginPage() {
               </button>
             </div>
 
-            <div className="space-y-3">
-              <div className="p-4 rounded-2xl bg-[#0B1C28] border border-[#7DD3FC]/30 flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs font-bold text-[#7DD3FC]">Medical Professional Demo</p>
-                  <p className="text-[11px] font-mono text-[#71838C]">doctor.demo@fractureguard.ai</p>
+            <div className="space-y-4">
+              {/* Doctor Option */}
+              <div className="p-4 rounded-2xl bg-[#0B1C28] border border-[#7DD3FC]/30 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#7DD3FC] flex items-center gap-1.5">
+                    <Stethoscope className="w-4 h-4 text-[#34D399]" />
+                    Medical Professional Demo
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowDoctorDemoPass((prev) => !prev)}
+                    className="text-[11px] font-mono text-[#7DD3FC] hover:underline cursor-pointer"
+                  >
+                    {showDoctorDemoPass ? 'Hide Password' : 'Reveal Password'}
+                  </button>
+                </div>
+                <div className="text-[11px] font-mono text-[#CBD5E1] space-y-1 bg-[#101820] p-2.5 rounded-xl">
+                  <p>Email: <strong className="text-white">doctor.demo@fractureguard.ai</strong></p>
+                  <p>Password: <strong className="text-[#34D399]">{showDoctorDemoPass ? 'FGDoctor@2026' : '••••••••••••'}</strong></p>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleApplyDemoCredentials('doctor')}
-                  className="px-4 py-2 rounded-xl bg-[#7DD3FC] text-[#101820] text-xs font-bold shrink-0 cursor-pointer"
+                  className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#7DD3FC] to-[#34D399] text-[#101820] text-xs font-bold cursor-pointer hover:brightness-110 transition-all"
                 >
-                  Doctor Demo
+                  Use Demo Account (Doctor)
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#0B1C28] border border-[#E879F9]/30 flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs font-bold text-[#F0ABFC]">Researcher Demo</p>
-                  <p className="text-[11px] font-mono text-[#71838C]">researcher.demo@fractureguard.ai</p>
+              {/* Researcher Option */}
+              <div className="p-4 rounded-2xl bg-[#0B1C28] border border-[#E879F9]/30 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#F0ABFC] flex items-center gap-1.5">
+                    <Microscope className="w-4 h-4 text-[#E879F9]" />
+                    Researcher Demo
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowResearchDemoPass((prev) => !prev)}
+                    className="text-[11px] font-mono text-[#F0ABFC] hover:underline cursor-pointer"
+                  >
+                    {showResearchDemoPass ? 'Hide Password' : 'Reveal Password'}
+                  </button>
+                </div>
+                <div className="text-[11px] font-mono text-[#E8EEFF] space-y-1 bg-[#17132F] p-2.5 rounded-xl">
+                  <p>Email: <strong className="text-white">researcher.demo@fractureguard.ai</strong></p>
+                  <p>Password: <strong className="text-[#F0ABFC]">{showResearchDemoPass ? 'FGResearch@2026' : '••••••••••••'}</strong></p>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleApplyDemoCredentials('researcher')}
-                  className="px-4 py-2 rounded-xl bg-[#E879F9] text-[#17132F] text-xs font-bold shrink-0 cursor-pointer"
+                  className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#4776E6] via-[#E879F9] to-[#F0ABFC] text-[#17132F] text-xs font-bold cursor-pointer hover:brightness-110 transition-all"
                 >
-                  Researcher Demo
+                  Use Demo Account (Researcher)
                 </button>
               </div>
             </div>
