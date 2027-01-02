@@ -71,21 +71,30 @@
   }
 }
 
-/* MEDICAL PROFESSIONAL MODULE PALETTES (PHASE 2) */
-.pro-overview-theme { background-color: #171C1A !important; color: #F0F0E8 !important; }
-.pro-analysis-theme { background-color: #21171B !important; color: #F1DFDA !important; }
-.pro-history-theme { background-color: #20251A !important; color: #E6E0CF !important; }
-.pro-reports-theme { background-color: #211A24 !important; color: #F0E5E9 !important; }
-.pro-profile-theme { background-color: #2B211C !important; color: #F0DCC4 !important; }
+/* MEDICAL PROFESSIONAL MODULE PALETTES (PHASE 3) */
+/* Overview: Orchid Garden (#302039 Deep Plum, #DC827B Muted Coral, #8CA99A Eucalyptus, #F2E5CA Pale Champagne, #B8A8D8 Soft Lilac) */
+.pro-overview-theme { background-color: #302039 !important; color: #F2E5CA !important; }
+
+/* New Analysis: Ember Studio (#25252A Charcoal, #D96C42 Burnt Orange, #C5D65A Chartreuse, #A99BBE Dusty Lavender, #F3EBDD Warm Ivory) */
+.pro-analysis-theme { background-color: #25252A !important; color: #F3EBDD !important; }
+
+/* Analysis History: Botanical Archive (#303B2E Deep Olive, #82966A Moss Green, #E7AE7A Apricot, #D5E5CE Pale Mint, #B96C55 Terracotta) */
+.pro-history-theme { background-color: #303B2E !important; color: #D5E5CE !important; }
+
+/* Reports: Burgundy Editorial (#542B3B Oxblood, #F0E5D2 Parchment, #9AAA8A Sage, #B69A58 Antique Brass, #B58A9B Muted Mauve) */
+.pro-reports-theme { background-color: #542B3B !important; color: #F0E5D2 !important; }
+
+/* Profile: Copper Atelier (#343D49 Deep Slate, #C27A55 Copper, #D6B75C Mustard, #83A28D Eucalyptus, #E2B6B1 Blush) */
+.pro-profile-theme { background-color: #343D49 !important; color: #F0DCC4 !important; }
 
 /* RESEARCHER MODULE PALETTES (PHASE 3) */
-.res-overview-theme { background-color: #1C1721 !important; color: #EDE4F0 !important; }
-.res-datasets-theme { background-color: #191F19 !important; color: #DCE6C6 !important; }
-.res-models-theme { background-color: #211917 !important; color: #E8C4A9 !important; }
-.res-experiments-theme { background-color: #1E1927 !important; color: #E6D9F0 !important; }
-.res-evaluations-theme { background-color: #142522 !important; color: #D7EEE3 !important; }
-.res-reports-theme { background-color: #21171D !important; color: #EBD8DC !important; }
-.res-profile-theme { background-color: #222B28 !important; color: #EAE8DC !important; }
+.res-overview-theme { background-color: #422344 !important; color: #EDE4F0 !important; }
+.res-datasets-theme { background-color: #35452B !important; color: #DCE6C6 !important; }
+.res-models-theme { background-color: #743B32 !important; color: #E8C4A9 !important; }
+.res-experiments-theme { background-color: #443052 !important; color: #E6D9F0 !important; }
+.res-evaluations-theme { background-color: #164B48 !important; color: #D7EEE3 !important; }
+.res-reports-theme { background-color: #582C3D !important; color: #EBD8DC !important; }
+.res-profile-theme { background-color: #536B60 !important; color: #EAE8DC !important; }
 
 /* ADMIN MODULE PALETTE (PHASE 6) */
 .admin-workspace-theme { background-color: #181A1D !important; color: #B9B8AD !important; }
