@@ -71,31 +71,24 @@
   }
 }
 
-/* FEATURE-SPECIFIC THEME SCOPES */
-.pro-dashboard-theme {
-  background-color: #0B1C28 !important;
-  color: #F4F5F3 !important;
-}
+/* MEDICAL PROFESSIONAL MODULE PALETTES (PHASE 2) */
+.pro-overview-theme { background-color: #171C1A !important; color: #F0F0E8 !important; }
+.pro-analysis-theme { background-color: #21171B !important; color: #F1DFDA !important; }
+.pro-history-theme { background-color: #20251A !important; color: #E6E0CF !important; }
+.pro-reports-theme { background-color: #211A24 !important; color: #F0E5E9 !important; }
+.pro-profile-theme { background-color: #2B211C !important; color: #F0DCC4 !important; }
 
-.xray-workspace-theme {
-  background-color: #08121A !important;
-  color: #F4F5F3 !important;
-}
+/* RESEARCHER MODULE PALETTES (PHASE 3) */
+.res-overview-theme { background-color: #1C1721 !important; color: #EDE4F0 !important; }
+.res-datasets-theme { background-color: #191F19 !important; color: #DCE6C6 !important; }
+.res-models-theme { background-color: #211917 !important; color: #E8C4A9 !important; }
+.res-experiments-theme { background-color: #1E1927 !important; color: #E6D9F0 !important; }
+.res-evaluations-theme { background-color: #142522 !important; color: #D7EEE3 !important; }
+.res-reports-theme { background-color: #21171D !important; color: #EBD8DC !important; }
+.res-profile-theme { background-color: #222B28 !important; color: #EAE8DC !important; }
 
-.researcher-theme {
-  background-color: #0B1C28 !important;
-  color: #F4F5F3 !important;
-}
-
-.admin-theme {
-  background-color: #0B1C28 !important;
-  color: #F4F5F3 !important;
-}
-
-.report-document-theme {
-  background-color: #FAFAF7 !important;
-  color: #272A2E !important;
-}
+/* ADMIN MODULE PALETTE (PHASE 6) */
+.admin-workspace-theme { background-color: #181A1D !important; color: #B9B8AD !important; }
 
 /* MANDATORY INDEPENDENT LANDING SECTION CLASSES */
 .technology-section {
@@ -233,7 +226,7 @@
   display: inline-block;
   opacity: 0;
   transform: translate3d(0, 108%, 0);
-  animation: fgWordRevealUp 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fgWordRevealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
 }
 

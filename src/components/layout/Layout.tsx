@@ -15,13 +15,29 @@ export function Layout({ children }: LayoutProps) {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  const isAuthDashboardRoute =
+    pathname.startsWith('/professional') ||
+    pathname.startsWith('/researcher') ||
+    pathname.startsWith('/admin');
+
+  if (isAuthDashboardRoute) {
+    return (
+      <div className="min-h-screen flex flex-col font-sans selection:bg-[#42B883]/30">
+        <IntroLoader />
+        <main id="main-content" className="flex-1 w-full flex flex-col">
+          {children}
+        </main>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#100A08] text-[#F4F5F3]">
+    <div className="min-h-screen flex flex-col bg-[#100A08] text-[#F4F5F3] font-sans selection:bg-[#F5BD83]/30">
       <IntroLoader />
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#00D5FF] focus:text-[#071421] focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#F5BD83] focus:text-[#100A08] focus:font-semibold"
       >
         Skip to main content
       </a>

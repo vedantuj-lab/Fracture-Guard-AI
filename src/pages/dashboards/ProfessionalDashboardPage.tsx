@@ -298,8 +298,19 @@ export function ProfessionalDashboardPage() {
 
   if (!user) return null;
 
+  const proThemeMap: Record<SidebarSection, string> = {
+    'overview': 'pro-overview-theme',
+    'new-analysis': 'pro-analysis-theme',
+    'my-analyses': 'pro-history-theme',
+    'image-library': 'pro-history-theme',
+    'reports': 'pro-reports-theme',
+    'model-info': 'pro-overview-theme',
+    'profile': 'pro-profile-theme',
+    'settings': 'pro-profile-theme',
+  };
+
   return (
-    <div className="pro-dashboard-theme min-h-[calc(100vh-4rem)] flex flex-col lg:flex-row text-[#F1F3F5]">
+    <div className={`pro-dashboard-theme min-h-screen flex flex-col lg:flex-row transition-colors duration-300 ${proThemeMap[activeSection] ?? 'pro-overview-theme'}`}>
       {/* Mobile Sidebar Bar */}
       <div className="lg:hidden bg-[#151719] border-b border-[#AAB3BC]/20 px-4 py-3 flex items-center justify-between gap-3">
         <button

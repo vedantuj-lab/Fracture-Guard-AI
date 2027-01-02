@@ -525,8 +525,27 @@ export function ResearcherDashboardPage() {
     },
   ];
 
+  const resThemeMap: Record<ResearcherSection, string> = {
+    'overview': 'res-overview-theme',
+    'datasets': 'res-datasets-theme',
+    'annotation-studio': 'res-models-theme',
+    'model-intelligence': 'res-models-theme',
+    'model-lab': 'res-models-theme',
+    'failure-reliability': 'res-evaluations-theme',
+    'failure-analysis': 'res-evaluations-theme',
+    'classification': 'res-evaluations-theme',
+    'detection': 'res-evaluations-theme',
+    'segmentation': 'res-evaluations-theme',
+    'calibration': 'res-evaluations-theme',
+    'uncertainty': 'res-evaluations-theme',
+    'ood': 'res-evaluations-theme',
+    'cross-dataset': 'res-evaluations-theme',
+    'experiments': 'res-experiments-theme',
+    'reports': 'res-reports-theme',
+  };
+
   return (
-    <div className="researcher-theme min-h-[calc(100vh-4rem)] flex flex-col lg:flex-row text-[#F7F5FA]">
+    <div className={`researcher-theme min-h-screen flex flex-col lg:flex-row transition-colors duration-300 ${resThemeMap[activeSection] ?? 'res-overview-theme'}`}>
       {/* Mobile Section Selector */}
       <div className="lg:hidden bg-[#181D33] border-b border-[#8065C8]/30 px-4 py-3 flex items-center justify-between gap-3">
         <button
