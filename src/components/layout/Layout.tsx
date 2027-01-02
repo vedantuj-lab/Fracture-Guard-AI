@@ -16,7 +16,7 @@ export function Layout({ children }: LayoutProps) {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#150a05] text-[#F4F7FA]">
+    <div className="min-h-screen flex flex-col bg-[#100A08] text-[#F4F5F3]">
       <IntroLoader />
 
       <a
